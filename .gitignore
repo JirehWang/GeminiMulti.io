@@ -1,0 +1,30 @@
+# Ignore everything at root by default, then allowlist portable global capability folders
+*
+!.gitignore
+!README.md
+!GEMINI.md
+!AGENTS.md
+!.agents/
+!.agents/**
+!agents/
+!agents/**
+!capabilities/
+!capabilities/**
+!global-agent-map/
+!global-agent-map/**
+!rules/
+!rules/**
+!skills/
+!skills/**
+
+# Exclude runtime/scratch/backup artifacts inside allowlisted folders
+**/__pycache__/
+**/*.pyc
+**/*.bak*
+**/intermediate_json/
+skills/reverse-skill/work/
+**/work/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

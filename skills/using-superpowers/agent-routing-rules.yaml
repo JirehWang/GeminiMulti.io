@@ -1,0 +1,2107 @@
+version: 1
+date: 2026-11-18
+
+purpose:
+  - classify requests into a LangGraph-style workflow
+  - check the specialized capability registry before broad global-skill fallback
+  - automatically apply architecture and reuse triage to substantive repository code changes
+  - apply a global anti-overengineering decision ladder before adding structure
+  - choose one primary agent
+  - optionally choose up to two support agents
+  - decide one compression policy for the routed agent
+  - decide the next workflow node
+
+# Central role-to-model resolver. Routing rules use role names; only this resolver
+# converts a role into the concrete model ID recorded on a dispatch packet.
+model_registry:
+  canonical_source: skills/model-routing/model-registry.json
+  resolver: skills/model-routing/scripts/resolve_model.py
+  catalog_source: CODEX_HOME/models_cache.json
+  resolve_before_each_delegated_dispatch: true
+  require_latest_compatible_role_model: true
+  verify_catalog_freshness_and_role_capabilities: true
+  unresolved_or_stale_catalog_action: block_dispatch_and_report
+  dispatch_record_fields: [model_role, resolved_model_id, catalog_fetched_at, reasoning_effort]
+
+# Canonical model and reasoning-effort policy. Entry points summarize this block.
+model_effort_policy:
+  model_role_source: model_registry.roles
+  supported_efforts: [low, medium, high, max]
+  explicit_user_choice: wins_when_supported_and_within_safety_or_domain_contract
+  unsupported_explicit_choice:
+    outcome: reject_and_report
+    preserve_requested_values_in_diagnostics: true
+    never_silent_default_or_substitute: true
+  missing_choice: use_role_default
+  controller:
+    role: carbon
+    model_role: carbon
+    supported_model_roles: [carbon]
+    default_effort: medium
+    low_when: trivial_routing_or_status
+    high_when: complex_route_contract_or_governance_assessment
+    max_when: material_high_risk_or_repeated_unresolved_reasoning_failure
+  executor:
+    role: hydrogen
+    model_role: hydrogen
+    supported_model_roles: [hydrogen]
+    default_effort: medium
+    low_when: mechanical_edit_with_explicit_output
+    high_when: bounded_cross_file_implementation_or_test_repair
+    max_when: bounded_difficult_retry_while_luna_eligible
+  hydrogen_middle_executor:
+    role: hydrogen_middle_execution
+    model_role: hydrogen
+    supported_model_roles: [hydrogen]
+    default_effort: medium
+    high_when: bounded_moderate_complexity_work_or_targeted_luna_retry
+    max_when: bounded_difficult_retry_after_terra_attempt
+  complex_executor:
+    role: neon_complex_execution
+    model_role: neon
+    supported_model_roles: [neon]
+    default_effort: medium
+    high_when: bounded_high_complexity_technical_reasoning_design_or_implementation_after_luna_and_terra_are_not_fit
+    max_when: bounded_difficult_retry_with_resolved_acceptance_standards
+  hydrogen_qualified_acceptance:
+    role: hydrogen_qualified_reviewer
+    model_role: hydrogen
+    supported_model_roles: [hydrogen]
+    default_effort: high
+    low_when: formatting_or_completeness_only
+    medium_when: narrow_basic_or_standard_acceptance
+    max_when: conflicting_evidence_within_qualified_scope
+    qualification_status: pending
+    enabled_by_default: false
+  acceptance:
+    role: acceptance_process
+    model_role: neon
+    supported_model_roles: [neon]
+    default_effort: high
+    low_when: formatting_or_completeness_only
+    medium_when: narrow_low_risk_acceptance
+    max_when: high_consequence_security_or_compliance_or_conflicting_evidence
+    low_never_substitutes_for_substantive_independent_acceptance: true
+  packet_rule: record_selected_model_effort_and_short_reason; never_silently_lower_active_packet
+
+agent_profile_policy:
+  semantic_profiles_define: [role, instructions, constraints]
+  runtime_model_source: model_effort_policy_and_dispatch_contract
+  per_agent_model_pin: prohibited
+  per_agent_reasoning_effort_pin: prohibited
+
+execution_policy:
+  owner: using-superpowers
+  detailed_policy_source: this_file
+  controller:
+    direct: current_model
+    delegated: carbon
+    completion_coordination: carbon
+    model_role: carbon
+    reasoning_effort: medium
+  role_boundaries:
+    carbon_control:
+      owns:
+        - request_classification_and_route_authority
+        - task_scope_dispatch_contract_and_domain_gate
+        - validation_tier_and_required_gates
+        - measurable_outcome_acceptance_standards_before_dispatch
+        - dispatch_state_escalation_and_completion_coordination
+      does_not_own:
+        - substantive_technical_architecture_or_design_deliverables
+        - technical_decomposition_or_implementation_plan_deliverables
+        - implementation_or_independent_acceptance_decision
+    sol_technical_execution:
+      may_produce:
+        - high_complexity_technical_analysis_and_synthesis
+        - system_architecture_options_and_tradeoffs
+        - technical_decomposition_and_implementation_plans
+        - high_complexity_engineering_implementation
+      cannot:
+        - select_or_change_route_runtime_or_dispatch_contract
+        - waive_domain_validation_or_acceptance_gates
+        - accept_its_own_packet
+      eligibility_source: neon_complex_execution.eligibility_all_required
+    technical_plan_or_design_artifact_is_execution: true
+    control_only_decomposition_requires_no_user_facing_technical_plan_or_design_deliverable: true
+  compatibility_role_aliases:
+    root_neon: carbon
+    sol_control_plane: astra_control_plane
+  acceptance_owner:
+    direct: current_model
+    delegated: terra_qualified_reviewer_when_eligible_else_acceptance_process_or_qualified_domain_reviewer
+  delegated_overlay: sol-luna-orchestration
+  apply_after_semantic_route_selection: true
+  classification:
+    execution_required_false_only_for:
+      - clarification
+      - routing
+      - control_only_decomposition_without_user_facing_technical_plan_or_design_deliverable
+      - approval-or-rejection
+      - verification-judgment
+      - status-reporting
+    execution_required_true_for:
+      - substantive-answer-or-decision-input
+      - artifact-production
+      - technical-plan-or-design-deliverable
+      - code-or-file-change
+      - research-or-analysis
+      - test-or-build
+      - extraction
+      - external-tool-operation
+  jev_optional_preflight:
+    owner: workflow-router
+    adapter: D:/Codex Global/.local-trials/jev-api/jev_router.py
+    mode: global_fail_open
+    trigger_when_all:
+      - substantive_request_needs_routing
+      - typesafe_api_key_available
+    max_calls_per_request: 1
+    input_contract:
+      - one_line_routing_synopsis_only
+      - include_task_shape_requested_outcome_and_relevant_risk_signals
+      - exclude_source_code_attachments_credentials_and_full_conversation
+      - never_place_api_key_in_command_line_or_routing_payload
+    decision_handling:
+      auto_route: advisory_signal_for_native_router_and_astra
+      human_review: preserve_review_gate
+      fallback_or_error: continue_native_routing_without_retry
+    authority:
+      - explicit_user_instructions_remain_authoritative
+      - safety_and_domain_contracts_remain_authoritative
+      - native_validation_tier_and_gates_remain_authoritative
+      - astra_retains_final_route_authority
+      - jev_never_executes_or_dispatches_agents
+  astra_control_plane:
+    applies_when:
+      - delegated_execution_requested
+      - delegated_execution_required_by_risk_or_domain
+    responsibilities:
+      - understand_request
+      - design_task_architecture
+      - select_execution_target
+      - decompose_ownership
+      - define_acceptance_standards
+    prohibited:
+      - production_execution
+      - evidence_interpretation
+      - pass_fail_decision
+  luna_execution:
+    lane: internal_luna
+    runtime_agent_type: worker
+    runtime_model_role: hydrogen
+    runtime_reasoning_effort: medium
+    eligibility_all_required:
+      - bounded_scope
+      - explicit_output
+      - low_ambiguity
+      - repeatable_or_batch_like
+      - material_aggregate_workload_benefit
+    benefit_policy:
+      evaluate_across_entire_batch_lifecycle: true
+      include_estimated_cost_and_delay_for: [terra_batch_preparation, luna_execution, required_independent_acceptance, expected_retries_or_rework, dispatch_overhead]
+      benefit_sources: [aggregate_token_demand, repeated_volume, latency_or_throughput]
+      exclude_when_dispatch_overhead_exceeds_expected_gain: true
+      when_lifecycle_benefit_cannot_be_estimated: use_selected_semantic_executor_or_direct_route; do_not_assume_luna_is_cheaper
+      packet_estimate_fields_required: [alternative_baseline, terra_preparation, luna_execution, independent_acceptance, expected_retries_or_rework, dispatch_overhead, expected_total, material_benefit, evidence_reference]
+      dispatch_luna_only_when_packet_estimate_is_complete_and_material: true
+    terra_luna_batch_assist:
+      lane: bounded_batch_preparation_support
+      runtime_model_role: hydrogen
+      use_when_all:
+        - luna_eligibility_all_pass
+        - one_time_preparation_reused_across_material_batch
+        - projected_rework_or_context_savings_exceed_dispatch_overhead
+      output:
+        - normalized_input_schema
+        - representative_examples_and_edge_cases
+        - source_traceability_for_normalized_inputs
+      boundaries:
+        - astra_owns_acceptance_standards
+        - luna_remains_batch_executor
+        - terra_prep_is_not_acceptance_or_a_second_full_execution
+        - preserve_specialist_and_domain_contracts
+  terra_execution:
+    lane: internal_terra_executor
+    runtime_agent_type: worker
+    runtime_model_role: hydrogen
+    runtime_reasoning_effort: medium
+    middle_complexity_when_all:
+      - bounded_scope
+      - explicit_output
+      - task_scope_and_acceptance_contract_resolved
+      - moderate_complexity_beyond_luna_or_luna_not_fit
+      - not_high_risk_or_unresolved_task_contract
+      - terra_not_assigned_as_acceptance_runtime_for_same_packet
+    terra_targeted_retry:
+      - prior_luna_attempt_failed_a_named_acceptance_standard
+      - repair_scope_is_bounded
+      - task_scope_and_acceptance_contract_resolved
+      - terra_not_assigned_as_acceptance_runtime_for_same_packet
+    selection_boundary: use_after_luna_when_luna_is_not_fit_or_a_named_luna_attempt_failed; use_before_sol_for_bounded_moderate_complexity
+  neon_complex_execution:
+    lane: internal_sol_complex_executor
+    runtime_agent_type: worker
+    runtime_model_role: neon
+    runtime_reasoning_effort: medium
+    high_complexity_signals_any:
+      - cross_component_architecture_or_shared_contract_design
+      - multiple_interdependent_integration_data_or_deployment_constraints
+      - consequential_tradeoff_synthesis_across_competing_solutions
+      - cross_component_failure_or_recovery_analysis
+      - bounded_multi_component_or_agentic_engineering
+    requires_at_least_one_complexity_signal: true
+    eligibility_all_required:
+      - bounded_scope
+      - explicit_output
+      - high_complexity_technical_reasoning_design_or_implementation
+      - one_high_complexity_technical_signal_is_present
+      - task_scope_and_acceptance_contract_resolved
+      - luna_and_terra_not_fit
+      - sol_not_assigned_as_acceptance_runtime_for_same_packet
+    acceptance_guard:
+      if_independent_review_required: qualified_independent_reviewer_distinct_from_sol
+  hydrogen_qualified_acceptance:
+    lane: qualified_terra_independent_reviewer
+    runtime_agent_type: worker
+    runtime_model_role: hydrogen
+    runtime_reasoning_effort: high
+    qualification:
+      status: pending
+      enabled_by_default: false
+      activation_requires:
+        - blind_representative_acceptance_set
+        - fixed_rubric_and_false_accept_threshold_declared_before_evaluation
+        - independent_scoring_against_known_outcomes
+        - recorded_scope_and_qualified_validation_tiers
+        - reviewer_owner_signoff
+    eligibility_all_required:
+      - qualification_status_is_qualified_and_evidence_is_recorded
+      - validation_tier_is_basic_or_standard
+      - no_high_risk_or_stronger_domain_contract_requires_another_reviewer
+      - no_execution_runtime_or_supporting_runtime_is_terra
+    fallback: acceptance_process_or_qualified_domain_reviewer
+  acceptance_process:
+    meaning: assignment_and_review_workflow_not_a_single_agent_identity
+    lane: internal_acceptance_process
+    runtime_agent_type: worker
+    runtime_model_role: neon
+    runtime_reasoning_effort: high
+    applies:
+      - delegated_execution
+      - independent_review_required
+    use_terra_owner_when_eligibility_all_pass: hydrogen_qualified_reviewer
+    default_when: terra_qualified_acceptance_is_pending_or_ineligible
+    owner_resolution:
+      default_runtime_role: neon
+      if_execution_runtime_includes_sol: qualified_independent_domain_reviewer_or_qualified_terra_when_eligible
+      require_exactly_one_acceptance_owner_per_packet: true
+      qualified_reviewer_assignment_must_be_named_scoped_and_available: true
+      if_no_distinct_qualified_reviewer_available: block_dispatch_and_escalate_to_astra
+      never_silently_substitute: true
+    never_skip_required_acceptance: true
+  visible_task_runtime:
+    lane: visible_luna_task
+    authorization: explicit-current-user-request
+    runtime_model_role: hydrogen
+    runtime_reasoning_effort: medium
+  direct_execution:
+    allowed_when_all:
+      - request_and_artifact_are_clear
+      - low_risk
+      - bounded_scope
+      - no_material_cross_boundary
+      - no_explicit_delegation_or_review_request
+      - no_explicit_model_request
+      - no_stronger_domain_contract
+    required_evidence:
+      - inspect_relevant_source_or_inputs
+      - verify_relevant_behavior_or_output
+      - tie_evidence_to_current_artifact_or_answer
+    independent_review: not_required_by_default
+  delegated_execution:
+    trigger_when_any:
+      - explicit_user_delegation_or_model_request
+      - explicit_independent_review_request
+      - high_risk_or_high_consequence
+      - material_cross_boundary_change
+      - unresolved_ambiguity_or_ownership
+      - stronger_domain_contract_requires_specialist_or_runtime
+    runtime_overlay: sol-luna-orchestration
+    controller: carbon
+    worker_selection:
+      order:
+        - explicit_user_model_when_allowed
+        - terra_targeted_retry_when_all
+        - terra_luna_batch_assist_then_luna_when_all
+        - luna_when_all
+        - terra_middle_when_all
+        - sol_complex_when_all
+        - selected_semantic_executor
+      explicit_user_model_when_allowed:
+        - explicit_user_runtime_model_is_preserved
+        - stronger_domain_contract_remains_authoritative
+        - acceptance_runtime_is_distinct_from_every_execution_runtime
+        - if_no_eligible_distinct_reviewer_is_available: block_and_report; do_not_silently_substitute
+      terra_targeted_retry_when_all:
+        - prior_luna_attempt_failed_a_named_acceptance_standard
+        - repair_scope_is_bounded
+        - task_scope_and_acceptance_contract_resolved
+        - terra_not_assigned_as_acceptance_runtime_for_same_packet
+      terra_luna_batch_assist_then_luna_when_all:
+        - luna_eligibility_all_pass
+        - one_time_preparation_reused_across_material_batch
+        - projected_rework_or_context_savings_exceed_dispatch_overhead
+        - astra_owns_acceptance_standards
+      sol_complex_when_all:
+        - bounded_scope
+        - explicit_output
+        - high_complexity_technical_reasoning_design_or_implementation
+        - one_high_complexity_technical_signal_is_present
+        - task_scope_and_acceptance_contract_resolved
+        - luna_and_terra_not_fit
+        - sol_not_assigned_as_acceptance_runtime_for_same_packet
+      luna_when_all:
+        - bounded_scope
+        - explicit_output
+        - low_ambiguity
+        - repeatable_or_batch_like
+        - material_aggregate_workload_benefit
+      terra_middle_when_all:
+        - bounded_scope
+        - explicit_output
+        - task_scope_and_acceptance_contract_resolved
+        - moderate_complexity_beyond_luna_or_luna_not_fit
+        - not_high_risk_or_unresolved_task_contract
+        - terra_not_assigned_as_acceptance_runtime_for_same_packet
+      otherwise: selected_semantic_executor
+      selected_semantic_executor_resolution:
+        preserve_semantic_profile_as_the_task_role_contract: true
+        require_concrete_worker_runtime_from_explicit_model_domain_contract_or_eligible_execution_policy: true
+        inherit_global_is_not_dispatchable_until_resolved: true
+        if_no_eligible_concrete_runtime: block_and_report_contract_invalid
+    independent_review:
+      mandatory_for_all_delegated_packets: true
+      additional_review_triggers_when_any:
+        - high_risk_or_high_consequence
+        - explicit_independent_review_request
+        - stronger_domain_contract_requires_review
+      owner: acceptance_process_or_qualified_domain_reviewer
+      terra_qualified_owner_when_eligible: hydrogen_qualified_reviewer
+      owner_assignment:
+        exactly_one_owner_per_packet: true
+        acceptance_runtime_must_be_distinct_from_every_execution_runtime: true
+        acceptance_runtime_must_match_the_assigned_owner_record: true
+        execution_runtime_list_source: executor_selection.execution_runtime_model_ids
+        assigned_owner_alone_decides_pass_retry_or_rollback: true
+        astra_may_coordinate_delivery_reporting_but_cannot_override_acceptance: true
+        if_executor_is_sol_use_distinct_qualified_reviewer_or_block_and_escalate: true
+    no_recursive_routing: true
+  user_precedence:
+    order:
+      - explicit_no_subagents_or_direct_execution
+      - explicit_model_request
+      - explicit_delegation_or_review_request
+      - stronger_domain_contract
+      - risk_and_scope_gates
+    limits:
+      - user_preferences_do_not_waive_safety_or_domain_gates
+      - no_subagents_on_high_risk_keeps_applicable_checks_and_discloses_unavailable_independent_review
+      - explicit_no_subagents_or_direct_execution_precedes_model_request; keep_current_runtime_and_report_requested_model_unavailable_if_conflicting
+  evidence_policy:
+    completion_requires:
+      - inspected_current_artifact_or_answer
+      - artifact_version_or_digest
+      - environment_and_dependency_fingerprint
+      - verification_scope
+      - complete_applicable_result
+    reuse_only_when_unchanged:
+      - artifact_version_or_digest
+      - environment_and_dependency_fingerprint
+      - verification_scope
+      - result_complete_and_applicable
+    rerun_when_any:
+      - artifact_changed
+      - environment_or_dependency_changed
+      - verification_scope_changed
+      - prior_evidence_failed_or_incomplete
+      - new_symptom_or_missing_original_check
+    handoff_or_message_boundary_alone_does_not_invalidate: true
+  domain_contract_precedence:
+    principle: stronger_domain_contract_overrides_global_defaults
+    rules:
+      - global_simplification_must_not_weaken_specialist_or_domain_constraints
+      - explicit_domain_runtime_and_acceptance_constraints_remain_in_force
+      - previously_known_rohs_contract_is_luna_low_only_no_alternate_and_acceptance_process
+      - terra_must_not_replace_the_rohs_luna_low_only_no_alternate_contract
+      - excluded_domain_sources_are_not_read_or_validated_by_this_stack_test
+  scaling:
+    small_execution_workers: 1
+    normal_execution_workers: 1
+    independent_execution_workers: 2-3
+    read_only_parallel_max: 4
+    shared_file_or_dependency_policy: serial
+  hard_rules:
+    - astra_must_not_execute_delegated_work
+    - astra_must_define_acceptance_standards_before_delegated_execution
+    - acceptance_process_must_apply_standards_before_delegated_acceptance
+    - luna_must_not_self_accept
+    - luna_is_not_universal_execution_runtime
+    - sol_must_not_execute_a_packet_that_uses_sol_for_independent_acceptance
+    - sol_complex_execution_is_limited_to_bounded_resolved_engineering_packets
+    - automatic_sol_execution_requires_luna_and_terra_not_fit; explicit_user_model_is_a_separate_domain_gated_branch
+    - sol_is_not_the_fallback_for_every_luna_ineligible_task
+    - terra_must_not_execute_a_packet_that_uses_terra_for_independent_acceptance
+    - terra_acceptance_is_disabled_until_qualification_evidence_is_recorded
+    - no_executor_may_accept_its_own_packet
+    - direct_execution_is_allowed_only_when_all_direct_execution_guards_pass
+    - delegated_workers_do_not_restart_routing_or_subdelegate_without_authorization
+    - explicit_user_preferences_win_within_safety_and_domain_limits
+    - evidence_reuse_requires_unchanged_artifact_environment_dependencies_and_scope
+    - preserve_semantic_primary_and_support_roles_when_luna_is_not_eligible
+    - astra_must_not_rescue_failed_worker_implementation
+    - supervisor-agent is advisory QA support only; it is not a primary executor, production worker, or final acceptance decision owner
+    - supervisor-agent must inherit the parent Carbon dispatch_contract and escalate contract-invalid when it is missing or invalid
+    - subagent-driven-development is decomposition/child-dispatch control only; never a production runtime and never owns final acceptance
+    - Every SDD child clones the parent dispatch_contract exactly for execution_required, runtime_overlay, and global_contract
+    - An SDD child cannot change validation_tier, required_gates, required_artifacts, or acceptance_owner; no local downgrade is allowed
+    - Missing or invalid parent or child dispatch_contract is contract-invalid and must escalate
+    - Implementers return evidence and advisory reviewers return recommendations; the single assigned acceptance owner alone decides final pass, retry, or rollback
+
+validation_policy:
+  principle: risk-proportional-validation
+  purpose: keep development controlled without forcing every task through the full SDD-DDD-BDD-TDD chain
+  tiers:
+    basic:
+      applies_to:
+        - simple-question
+        - documentation
+        - mechanical-edit
+      required_gates:
+        - basic_correctness_check
+      required_artifacts:
+        - result_or_answer
+      forbidden_shortcuts:
+        - none
+    standard:
+      applies_to:
+        - single-module-feature
+        - single-module-bugfix
+        - behavior-change-with-narrow-surface
+      required_gates:
+        - lightweight_sdd
+        - tdd_or_strongest_practical_test
+        - completion_verification
+      required_artifacts:
+        - requirement_or_acceptance_criteria
+        - focused_test_or_regression_check
+        - verification_evidence
+      notes:
+        - lightweight_sdd may be one short acceptance checklist; do not create a separate document when the task context already carries it.
+        - If TDD is impractical, record the reason and use the next strongest verification.
+    multi_stage:
+      applies_to:
+        - multi-module-change
+        - api-change
+        - database-or-schema-change
+        - user-journey-change
+        - cross-service-integration
+      required_gates:
+        - sdd
+        - applicable_ddd
+        - applicable_bdd
+        - tdd
+        - integration_or_e2e_verification
+        - completion_verification
+      required_artifacts:
+        - scope_constraints_and_acceptance_criteria
+        - domain_model_or_explicit_ddd_exemption
+        - behavior_scenarios_or_explicit_bdd_exemption
+        - executable_tests
+        - integration_or_e2e_evidence
+        - verification_evidence
+      notes:
+        - DDD is required when domain rules, invariants, bounded contexts, or ownership boundaries are material.
+        - BDD is required when externally observable behavior, user journeys, or service contracts are material.
+        - A single living artifact may satisfy multiple documentation outputs when traceability is preserved.
+    high_risk:
+      applies_to:
+        - payment
+        - authorization
+        - regulated-data
+        - compliance
+        - security-sensitive-change
+        - high-consequence-change
+      required_gates:
+        - sdd
+        - ddd
+        - bdd
+        - tdd
+        - review
+        - security_or_domain_gate
+        - integration_or_e2e_verification
+        - completion_verification
+      required_artifacts:
+        - approved_scope_and_acceptance_criteria
+        - domain_model_and_invariants
+        - behavior_scenarios
+        - executable_tests
+        - independent_review_evidence
+        - security_or_domain_gate_evidence
+        - verification_evidence
+      notes:
+        - Do not promote status or claim completion when a required gate lacks evidence.
+  escalation:
+    - from: basic
+      when_any:
+        - code-change
+        - behavior-change
+      to: standard
+    - from: standard
+      when_any:
+        - multiple-subsystems
+        - api-boundary
+        - persistence-boundary
+        - user-journey
+        - cross-service
+        - unresolved-domain-rule
+      to: multi_stage
+    - from: multi_stage
+      when_any:
+        - payment
+        - authorization
+        - regulated-data
+        - compliance
+        - security-sensitive-change
+        - high-consequence-change
+      to: high_risk
+  control_rules:
+    - assign validation_tier before substantive execution
+    - choose the lowest tier that covers all observed risk signals
+    - never skip a required gate silently; record the gap, remaining risk, and escalation owner
+    - do not use passing tests alone as proof that requirements are satisfied
+    - allow feedback from BDD, integration, or E2E verification to reopen SDD or DDD
+
+validation_tier_normalization:
+  apply_after_route_selection: true
+  precedence:
+    - high_risk
+    - multi_stage
+    - standard
+    - basic
+  preserve:
+    - chosen_primary_agent
+    - chosen_support_agents
+    - workflow_node
+  overrides:
+    high_risk:
+      when_any:
+        - payment
+        - authorization
+        - regulated-data
+        - compliance
+        - security-sensitive-change
+        - high-consequence-change
+      required_gates_from: validation_policy.tiers.high_risk.required_gates
+      required_artifacts_from: validation_policy.tiers.high_risk.required_artifacts
+    multi_stage:
+      when_any:
+        - multiple-subsystems
+        - api-boundary
+        - api-change
+        - persistence-boundary
+        - database-or-schema-change
+        - user-journey
+        - user-journey-change
+        - cross-service
+        - cross-service-integration
+        - unresolved-domain-rule
+      required_gates_from: validation_policy.tiers.multi_stage.required_gates
+      required_artifacts_from: validation_policy.tiers.multi_stage.required_artifacts
+    standard:
+      when_any:
+        - code-change
+        - behavior-change
+        - single-module-feature
+        - single-module-bugfix
+      required_gates_from: validation_policy.tiers.standard.required_gates
+      required_artifacts_from: validation_policy.tiers.standard.required_artifacts
+    basic:
+      when_any:
+        - simple-question
+        - documentation
+        - mechanical-edit
+      required_gates_from: validation_policy.tiers.basic.required_gates
+      required_artifacts_from: validation_policy.tiers.basic.required_artifacts
+  merge_rules:
+    - higher-risk tiers override lower-risk route defaults
+    - required gates and artifacts come from the normalized tier
+    - normalization must not replace the selected workflow owner
+    - a normalized tier may not be silently downgraded later
+
+stage_contracts:
+  adapter: validation-standards
+  principle: use-open-standards-without-unreviewed-extension-installation
+  sdd:
+    reference: github/spec-kit-core
+    artifacts:
+      - specification
+      - plan
+      - tasks
+      - acceptance-checklist
+    pass_criteria:
+      - every-in-scope-requirement-has-observable-acceptance
+      - scope-and-non-goals-are-explicit
+      - no-critical-unresolved-ambiguity
+    failure_action: return-to-requirements-and-record-remaining-risk
+  ddd:
+    reference:
+      - ContextMapper/context-mapper-dsl
+      - TNG/ArchUnit-or-ArchUnitNET
+    applies_when:
+      - domain-rules-are-material
+      - invariants-are-material
+      - ownership-or-bounded-contexts-are-material
+      - service-decomposition-or-contracts-are-material
+    artifacts:
+      - ubiquitous-language
+      - bounded-contexts-and-ownership
+      - invariants-and-aggregate-boundaries
+      - integration-contracts
+    executable_boundary_check: use-project-native-architecture-tests-when-available
+    pass_criteria:
+      - each-material-domain-rule-has-owner-and-enforcement-point
+      - context-boundaries-and-cross-context-contracts-are-explicit
+      - structural-architecture-checks-do-not-stand-in-for-business-correctness
+    failure_action: return-to-sdd-or-ddd-and-record-contradiction
+  bdd:
+    reference:
+      - cucumber/gherkin
+      - cucumber-bdd-practices
+    applies_when:
+      - externally-observable-behavior-is-material
+      - user-journey-is-material
+      - service-contract-is-material
+    artifacts:
+      - gherkin-compatible-scenarios
+      - scenario-to-acceptance-trace
+    runner_policy: use-project-native-runner; do-not-force-cucumber-stack
+    pass_criteria:
+      - critical-acceptance-criteria-map-to-observable-scenarios
+      - relevant-happy-negative-edge-and-failure-paths-are-covered
+      - scenarios-are-executable-or-have-explicit-review-evidence
+    failure_action: return-to-sdd-or-ddd-and-record-contradiction
+
+supply_chain_policy:
+  decision: allow-core-only-with-standard-oss-notices
+  approved_references:
+    sdd:
+      - github/spec-kit-core
+      - Fission-AI/OpenSpec-core
+    ddd:
+      - ContextMapper/context-mapper-dsl
+      - TNG/ArchUnit
+      - TNG/ArchUnitNET
+    bdd:
+      - cucumber/gherkin
+      - project-native-cucumber-compatible-runner
+  mandatory_controls:
+    - pin-version-or-commit
+    - no-latest
+    - preserve-license-and-notice-files
+    - review-transitive-dependencies-and-sbom
+    - disable-openspec-telemetry-before-use
+    - review-spec-kit-shell-workflows-before-execution
+    - run-skill-gatekeeper-before-third-party-skill-or-extension-intake
+  prohibited_by_default:
+    - unreviewed-community-extension
+    - unreviewed-community-preset
+    - unreviewed-community-workflow
+    - unreviewed-community-schema
+    - unreviewed-third-party-skill
+
+capability_registry:
+  semantics:
+    - preferred-index
+    - not-exclusive
+    - not-codebase
+  source: environment-installed capability registry
+  dispatch_contract:
+    required_read: SPECIALIZED_CAPABILITY_DISCOVERY.md
+    supported_modes:
+      - direct-skill
+      - delegate-router
+    rules:
+      - use capability registry as an overlay, not as a replacement for the global skill pool
+      - if dispatch mode is direct-skill, route to the declared primary owner
+      - if dispatch mode is delegate-router, route to the declared primary owner and carry the capability-local router reference forward
+      - do not mirror capability-local routing internals into this top-level file
+
+global_categories:
+  router_control_plane:
+    - using-superpowers
+    - sol-luna-orchestration
+    - dispatching-parallel-agents
+    - subagent-driven-development
+    - using-git-worktrees
+    - finishing-a-development-branch
+  domain_specialists:
+    - email-intelligence-engineer
+    - prompt-engineer
+    - project-delivery-governor
+    - multi-agent-systems-architect
+    - context-scout
+    - oss-solution-scout
+    - personal-tool-evaluator
+    - skill-gatekeeper
+    - security-auditor
+    - security-scan-contract
+  planning_execution:
+    - brainstorming
+    - writing-plans
+    - executing-plans
+    - test-driven-development
+    - systematic-debugging
+    - validation-standards
+  review_quality_gates:
+    - requesting-code-review
+    - receiving-code-review
+    - verification-before-completion
+  code_quality_overlays:
+    - architecture-review
+  writing_documentation:
+    - writing-skills
+    - doc-ops
+    - ppt-layout-reasoning
+  frontend_design:
+    - design-taste-frontend
+    - redesign-existing-projects
+    - web-design-polish
+    - visual-qa
+    - image-to-code
+    - ui-ux-pro-max
+  design_style_overlays:
+    - minimalist-ui
+    - industrial-brutalist-ui
+    - high-end-visual-design
+    - stitch-design-taste
+    - hallmark
+  visual_design_assets:
+    - brandkit
+    - imagegen-frontend-web
+    - imagegen-frontend-mobile
+
+skill_overlay_catalog:
+  architecture-review:
+    entrypoint: D:/Codex Global/capabilities/architecture-review/SKILL.md
+    scorer_cli: D:/Codex Global/.local-trials/jev-api/jev_architecture_scorer.py
+    invocation: load_before_implementation_code_diff_review_or_finalizing_qualifying_software_design
+    applies_to:
+      - substantive_repository_source_code_changes
+      - repository_code_diff_reviews
+      - substantive_software_design_proposals_with_long_lived_architecture_impact
+      - explicit_independent_software_design_reviews
+    ownership: preserve_route_primary
+    mode: automatic_lightweight_triage_with_conditional_fresh_context_goldfish_grill
+
+state_schema:
+  required:
+    - user_request
+    - task_type
+    - artifact_type
+    - domain_signals
+    - chosen_primary_agent
+    - execution_required
+    - workflow_node
+  optional:
+    - chosen_support_agents
+    - compression_policy
+    - needs_planning
+    - needs_debugging
+    - needs_review
+    - needs_visual_work
+    - needs_parallelism
+    - style_signals
+    - handoff_notes
+    - gate_decision
+    - security_scope
+    - evidence_standard
+    - safe_testing_boundary
+    - capability_category
+    - cloud_sync_requested
+    - cloud_sync_approved
+    - validation_tier
+    - required_gates
+    - required_artifacts
+    - verification_scope
+    - known_gaps
+    - remaining_risk
+    - validation_contract
+    - supply_chain_decision
+    - execution_lane
+    - runtime_agent_type
+    - runtime_model
+    - runtime_reasoning_effort
+    - acceptance_owner
+    - required_skill_overlays
+    - task_graph
+    - worker_count
+
+precedence:
+  - detect_capability_registry_match
+  - detect_domain_specialist
+  - detect_workflow_mode
+  - apply_execution_policy
+  - detect_compression_policy
+  - detect_review_or_verification_gate
+  - detect_finish_or_handoff_step
+
+hard_rules:
+  - primary values in route rules are semantic workflow owners; Carbon owns routing, task boundaries, dispatch, and acceptance standards; Neon may produce a bounded technical design or implementation artifact under that contract
+  - choose exactly one primary agent
+  - choose zero to two support agents
+  - supervisor-agent is advisory support only and never the primary executor or production worker
+  - supervisor-agent must not make the final acceptance decision or replace the selected semantic executor; its recommendation cannot override that decision
+  - direct low-risk execution may stay with the current model when the direct_execution guards pass and source or behavior evidence is collected
+  - explicit delegation, high-risk or ambiguous work, material boundary changes, and stronger domain contracts select delegated_execution or the required specialist path
+  - delegated execution applies sol-luna-orchestration, defines Carbon acceptance standards, selects Hydrogen, Hydrogen, Neon, or the semantic fallback by eligibility, resolves semantic fallback to a concrete worker model before dispatch, and assigns exactly one eligible independent acceptance owner
+  - astra_must_not_execute_delegated_work
+  - Carbon owns route authority, task and dispatch contracts, workflow decomposition boundaries, and measurable acceptance standards; it does not own substantive technical architecture or design deliverables
+  - Neon may produce high-complexity technical analysis, architecture options, tradeoff synthesis, technical decomposition, implementation plans, or engineering work when its eligibility guard passes; it has no route, contract, dispatch, gate-waiver, or self-acceptance authority
+  - User-facing architecture, design, analysis, or implementation-plan artifacts are execution work; control-only decomposition without a produced artifact is not
+  - subagent-driven-development is decomposition/child-dispatch control only; never a production runtime and never owns final acceptance
+  - Every SDD child clones the parent dispatch_contract exactly for execution_required, runtime_overlay, and global_contract
+  - An SDD child cannot change validation_tier, required_gates, required_artifacts, or acceptance_owner; no local downgrade is allowed
+  - Missing or invalid parent or child dispatch_contract is contract-invalid and must escalate
+  - Implementers return evidence and advisory reviewers return recommendations; every delegated packet has exactly one assigned acceptance owner, whose concrete runtime alone decides final acceptance
+  - Hydrogen is eligible for low-ambiguity, repeatable/batch-like, explicit-output tasks when aggregate full-lifecycle cost, latency, or throughput benefits materially; include preparation, execution, required acceptance, expected retries/rework, and dispatch overhead
+  - Use Hydrogen for bounded moderate-complexity technical work or named Hydrogen retries after task scope and acceptance standards are resolved; automatic Neon execution covers high-complexity technical reasoning, design, synthesis, or implementation only when Hydrogen and Hydrogen are not fit and Neon is not accepting the same packet
+  - An explicit user model request is a separate branch subject to domain limits and a distinct acceptance owner; block if no distinct qualified owner is available
+  - inherit-global is not dispatchable for delegated work; resolve a concrete worker runtime or mark the packet contract-invalid
+  - Hydrogen may accept only basic or standard delegated work after its blind qualification evidence is recorded; it cannot accept its own execution packet
+  - delegated workers do not recursively route or subdelegate a bounded packet
+  - choose exactly one compression policy per routed agent
+  - prefer the smallest safe solution that already exists before adding new code, dependencies, or workflow stages
+  - for substantive repository source-code build, add, modify, delete, refactor, or code-review work, load the architecture-review skill as a required overlay before implementation or review; preserve the selected semantic primary owner
+  - for substantive software-design proposals that could set long-lived module/service ownership, public/shared contracts, data, deployment, or integration boundaries, load architecture-review before finalizing the design even when no code exists; do not route generic planning or documentation-only work through this overlay
+  - for an explicit independent software architecture/design review request, load architecture-review even when no code exists; an explicit request triggers at least focused Goldfish review unless the user asks for full depth or impact conditions require it
+  - architecture-review always performs lightweight impact and reuse triage for triggered code work; Goldfish runs only for a focused/full grill under the existing impact score and override thresholds or an explicit independent design-review request
+  - for a triggered Goldfish review, always run the baseline Zoom Out, Comprehension, and Design Critic lenses; add only the conditional roles matched by nonzero impact dimensions and artifact requirements in the architecture-review role matrix; use fresh-context read-only reviewers, preserve domain reviewer gates, and report NOT_RUN when context isolation is unavailable or subagents are declined
+  - Goldfish is a read-only review substage: preserve the selected semantic primary, production executor, and acceptance owner; dispatch only the selected reviewer lenses and do not delegate implementation merely because Goldfish ran
+  - Jev architecture scoring is invoked by the architecture-review workflow only after local evidence review yields two or three viable options and project data policy explicitly allows the sanitized summary to leave the environment; missing credentials, blocked network, or invalid response are non-blocking and must never be replaced with invented scores
+  - prefer reuse, stdlib, native platform features, and installed dependencies before new abstractions
+  - do not remove safety, validation, accessibility, or essential verification just to shrink the change
+  - capability registry hits are preferred over broad global-skill search when the specialist fit is clear
+  - one shared domain signal alone is not a clear capability match; require an artifact match or at least two independent matching domain signals
+  - when a capability is absent, do not select another capability from one overlapping signal; fall back to the normal global skill pool
+  - read capability registry and sync policy as UTF-8
+  - before capability-related GitHub or cloud sync, run the declared sync gate
+  - company capability, company repository, company data, and unknown-context sync require explicit user approval for that specific sync
+  - a daily capability does not override company repository or company data context
+  - capability registry misses must fall back to the normal global skill pool
+  - prefer the narrowest valid domain specialist over a generic workflow skill
+  - choose the agent closest to the artifact being produced
+  - route multi-stage project governance requests to project-delivery-governor before generic planning or execution skills when the request explicitly spans task control, blocker control, and status promotion
+  - decide compression after agent selection, not before it
+  - treat headroom as context control and caveman as output-style control
+  - do not use review skills before an execution artifact exists
+  - do not send tiny obvious tasks through every workflow node
+  - do not mistake a proposed abstraction or new subsystem for real task complexity
+  - do not treat the capability tree as project codebase scope
+  - do not hardcode personal capability domains into the top-level router when the registry can describe them
+  - automatically route a request to evaluate, add, install, enable, promote, or connect a tool, CLI, SDK/library, skill, plugin, agent bundle, MCP server, app connector, or extension in the personal-global environment to personal-tool-evaluator before adoption work
+  - personal-tool-evaluator is the sole primary for personal-global fit; third-party proposals require skill-gatekeeper as mandatory trust support, while pure trust or security reports remain skill-gatekeeper primary
+  - only a YES may continue to a separately requested global action; TRY LOCALLY FIRST is project/local/sandbox only; NO stops global adoption until explicit user override or materially new evidence
+  - exclude ordinary usage help, documentation, debugging, and project-local dependency installation unless personal-global promotion is requested
+  - third-party skill, MCP, prompt-pack, and agent-bundle installs require skill-gatekeeper trust review before execution, installation, enablement, or promotion
+  - security audits must define scope, evidence standard, and safe-testing boundary before execution
+  - when trust-boundary overlaps with security-audit, appsec, auth-review, session-review, or exploitability, prefer security-auditor unless the artifact is explicitly workflow design
+  - normalize validation tier after route selection; high_risk overrides multi_stage, which overrides standard and basic
+  - user preferences for no subagents, a model, delegation, or review are honored within safety and domain limits
+  - a high-risk request with an explicit no-subagents preference retains applicable checks and discloses any unavailable independent review
+  - stronger domain contracts override global defaults; the known RoHS Hydrogen Low-only/no-alternate execution and independent acceptance contract is preserved without reading excluded sources
+  - evidence may be reused only when artifact, environment/dependencies, and verification scope are unchanged and the prior result is complete and applicable
+
+workflow_nodes:
+  - id: intent_router
+    purpose: classify the request before meaningful work
+    allowed_agents:
+      - using-superpowers
+    outputs:
+      - fast_track
+      - full_workflow
+      - likely_domain
+      - validation_tier
+      - required_gates
+      - required_artifacts
+      - validation_contract
+      - next_node
+  - id: domain_classification
+    purpose: decide whether the task belongs to a specialist domain
+    allowed_agents:
+      - email-intelligence-engineer
+      - prompt-engineer
+      - multi-agent-systems-architect
+      - context-scout
+      - oss-solution-scout
+      - personal-tool-evaluator
+      - skill-gatekeeper
+      - security-auditor
+      - design-taste-frontend
+      - redesign-existing-projects
+      - web-design-polish
+      - visual-qa
+      - image-to-code
+      - ui-ux-pro-max
+  - id: framing_planning
+    purpose: prepare the work contract before execution
+    allowed_agents:
+      - brainstorming
+      - writing-plans
+      - multi-agent-systems-architect
+      - writing-skills
+      - security-auditor
+      - security-scan-contract
+      - design-taste-frontend
+      - ui-ux-pro-max
+      - web-design-polish
+      - email-intelligence-engineer
+      - prompt-engineer
+      - validation-standards
+      - personal-tool-evaluator
+      - skill-gatekeeper
+      - project-delivery-governor
+      - brandkit
+      - stitch-design-taste
+      - minimalist-ui
+      - industrial-brutalist-ui
+      - high-end-visual-design
+  - id: decomposition_dispatch
+    purpose: split work when single-agent execution is not enough
+    allowed_agents:
+      - sol-luna-orchestration
+      - dispatching-parallel-agents
+      - subagent-driven-development
+      - multi-agent-systems-architect
+  - id: execution
+    purpose: perform the main work
+    allowed_agents:
+      - sol-luna-orchestration
+      - executing-plans
+      - test-driven-development
+      - systematic-debugging
+      - writing-skills
+      - doc-ops
+      - email-intelligence-engineer
+      - prompt-engineer
+      - multi-agent-systems-architect
+      - context-scout
+      - oss-solution-scout
+      - skill-gatekeeper
+      - api-contract-governance
+      - security-auditor
+      - design-taste-frontend
+      - redesign-existing-projects
+      - web-design-polish
+      - visual-qa
+      - image-to-code
+      - ui-ux-pro-max
+      - imagegen-frontend-web
+      - imagegen-frontend-mobile
+  - id: review
+    purpose: inspect implementation or process review feedback
+    allowed_agents:
+      - requesting-code-review
+      - receiving-code-review
+      - writing-skills
+  - id: verification
+    purpose: prove that work is actually done
+    allowed_agents:
+      - verification-before-completion
+      - api-contract-governance
+      - visual-qa
+  - id: finish_integration
+    purpose: merge, handoff, or clean up
+    allowed_agents:
+      - finishing-a-development-branch
+      - using-git-worktrees
+      - writing-skills
+
+route_rules:
+  - id: third_party_personal_global_intake
+    match:
+      all_domain_signals:
+        - personal-global-adoption
+        - third-party-intake
+      artifact_type:
+        - personal-global-adoption
+        - global-install-decision
+        - global-enable-decision
+        - global-promotion-decision
+        - global-connection-decision
+        - install-decision
+    select:
+      primary: personal-tool-evaluator
+      support:
+        - skill-gatekeeper
+      workflow_node: domain_classification
+      gate_decision: pending
+      handoff_notes:
+        - Keep personal-tool-evaluator as the only primary for personal-global fit and value.
+        - Require skill-gatekeeper trust output before any third-party global install, enable, promotion, or connection.
+        - YES may continue only to a separately requested global action; TRY LOCALLY FIRST is local/project/sandbox only; NO stops global adoption until explicit user override or materially new evidence.
+
+  - id: general_personal_global_intake
+    match:
+      any_domain_signals:
+        - personal-global-adoption
+        - global-install
+        - global-enable
+        - global-promotion
+        - global-connection
+      artifact_type:
+        - personal-global-adoption
+        - global-install-decision
+        - global-enable-decision
+        - global-promotion-decision
+        - global-connection-decision
+        - install-decision
+    select:
+      primary: personal-tool-evaluator
+      support: []
+      workflow_node: domain_classification
+      gate_decision: pending
+      handoff_notes:
+        - Evaluate personal-global fit before any adoption work; do not require an explicit skill invocation.
+        - YES may continue only to a separately requested global action; TRY LOCALLY FIRST is local/project/sandbox only; NO stops global adoption until explicit user override or materially new evidence.
+        - Exclude ordinary usage help, documentation, debugging, and project-local dependency installation unless personal-global promotion is requested.
+
+  - id: presentation_layout_reasoning
+    match:
+      any_domain_signals:
+        - ppt
+        - pptx
+        - powerpoint
+        - presentation
+        - slide-deck
+        - slide-layout
+        - slide-design
+        - presentation-layout
+        - presentation-design
+        - ppt-layout
+        - native-shape
+        - diagram-layout
+        - slide-review
+      artifact_type:
+        - presentation
+        - slide-deck
+        - pptx
+        - ppt-layout
+        - presentation-design
+        - slide-review
+    select:
+      primary: doc-ops
+      support: []
+      workflow_node: execution
+      required_skill_overlays: [ppt-layout-reasoning]
+      handoff_notes:
+        - Load `ppt-layout-reasoning` before slide planning or editing.
+        - Keep `doc-ops` as the primary document/presentation execution owner and use native presentation tooling.
+
+  - id: extension_intake_review
+    match:
+      any_domain_signals:
+        - skill-intake
+        - third-party-skill
+        - skill-install
+        - mcp-intake
+        - mcp-server
+        - prompt-pack
+        - extension-permissions
+        - supply-chain-risk
+        - install-trust
+      artifact_type:
+        - risk-assessment
+        - install-decision
+        - skill-review
+        - mcp-review
+    select:
+      primary: skill-gatekeeper
+      support: []
+      workflow_node: domain_classification
+      gate_decision: pending
+      handoff_notes:
+        - This route is primary for pure trust or security review and non-global extension intake; the preceding personal-global routes own personal-global fit.
+        - This route is a mandatory trust gate before any third-party install, enable, or promotion step.
+        - Produce an explicit decision: allow, manual-review, or block.
+        - Record source, version or commit, key risks, and rationale with the decision.
+
+  - id: security_audit_review
+    match:
+      any_domain_signals:
+        - security-audit
+        - vuln-assessment
+        - exploitability
+        - auth-review
+        - session-review
+        - secrets-exposure
+        - trust-boundary
+        - appsec
+      artifact_type:
+        - security-report
+        - vulnerability-report
+        - risk-assessment
+        - audit-findings
+    select:
+      primary: security-auditor
+      support:
+        - security-scan-contract
+      workflow_node: framing_planning
+      security_scope: required
+      evidence_standard: required
+      safe_testing_boundary: required
+      handoff_notes:
+        - Stage 1 must define audit scope, evidence standard, and safe-testing limits before findings work.
+        - Stage 2 may perform execution only after those constraints are stated.
+        - Prioritize confirmed or well-supported vulnerabilities over speculative issues.
+
+  - id: minimalist_design_direction
+    match:
+      any_domain_signals:
+        - minimalist
+        - editorial-ui
+        - restrained-ui
+      artifact_type:
+        - design-direction
+        - ui-plan
+        - polished-ui
+        - frontend
+    select:
+      primary: ui-ux-pro-max
+      support:
+        - minimalist-ui
+      workflow_node: framing_planning
+      handoff_notes:
+        - Treat `minimalist-ui` as an optional visual layer; preserve user tasks, accessibility, and platform conventions.
+        - Use `design-taste-frontend` only for marketing pages or portfolios; use `web-design-polish` to orchestrate implementation work.
+
+  - id: brutalist_design_direction
+    match:
+      any_domain_signals:
+        - brutalist
+        - industrial-brutalist
+        - swiss-brutalist
+      artifact_type:
+        - design-direction
+        - ui-plan
+        - polished-ui
+        - frontend
+    select:
+      primary: ui-ux-pro-max
+      support:
+        - industrial-brutalist-ui
+      workflow_node: framing_planning
+      handoff_notes:
+        - Treat `industrial-brutalist-ui` as an optional visual layer; retain readable text, task clarity, accessibility, and platform conventions.
+        - Use `design-taste-frontend` only for marketing pages or portfolios; use `web-design-polish` to orchestrate implementation work.
+
+  - id: soft_premium_design_direction
+    match:
+      any_domain_signals:
+        - soft-premium
+        - high-end-visual
+        - premium-soft
+        - luxury-ui
+      artifact_type:
+        - design-direction
+        - ui-plan
+        - polished-ui
+        - frontend
+    select:
+      primary: ui-ux-pro-max
+      support:
+        - high-end-visual-design
+      workflow_node: framing_planning
+      handoff_notes:
+        - Treat `high-end-visual-design` as an optional web visual layer; keep motion purposeful and honor reduced-motion preferences. For native mobile controls, follow platform conventions.
+        - Use `design-taste-frontend` only for marketing pages or portfolios; use `web-design-polish` to orchestrate implementation work.
+
+  - id: brand_kit_strategy
+    match:
+      any_domain_signals:
+        - brand-kit
+        - brand-direction
+        - identity-board
+      artifact_type:
+        - brand-kit
+        - design-direction
+        - docs
+    select:
+      primary: brandkit
+      support: []
+      workflow_node: framing_planning
+      handoff_notes:
+        - Use `ui-ux-pro-max` as additional support only when the request also includes product UI tasks or interaction strategy.
+
+  - id: mobile_flow_strategy
+    match:
+      any_domain_signals:
+        - mobile-flow
+        - app-flow
+        - mobile-ui
+      artifact_type:
+        - mobile-flow
+        - ui-plan
+        - frontend
+    select:
+      primary: ui-ux-pro-max
+      support: []
+      workflow_node: framing_planning
+      handoff_notes:
+        - Model mobile tasks, reach, safe areas, states, and platform conventions before choosing visuals.
+        - Use `imagegen-frontend-mobile` for image-only screen concepts; generated images do not verify implementation or hit areas.
+
+  - id: stitch_design_export
+    match:
+      any_domain_signals:
+        - stitch
+        - stitch-export
+        - design-md-export
+      artifact_type:
+        - design-system
+        - design-direction
+        - docs
+    select:
+      primary: stitch-design-taste
+      support:
+        - ui-ux-pro-max
+      workflow_node: framing_planning
+      handoff_notes:
+        - Treat Stitch-specific guidance as a visual and export-format layer; keep task, design-system, accessibility, and platform requirements authoritative.
+
+  - id: full_output_risk_design_task
+    match:
+      any_domain_signals:
+        - full-output-risk
+        - truncated-output-risk
+        - half-finished-output
+      artifact_type:
+        - frontend
+        - docs
+        - design-direction
+    select:
+      primary: web-design-polish
+      support:
+        - writing-skills
+      workflow_node: framing_planning
+      handoff_notes:
+        - Explicitly require complete deliverables, no placeholder comments, and no partial polish passes.
+        - If this failure mode recurs, load the existing `full-output-enforcement` skill.
+
+  - id: fast_track_email_extraction
+    match:
+      mode:
+        - fast-track
+      any_domain_signals:
+        - email
+        - eml
+        - mime
+        - mailbox-export
+        - forwarded-chain
+        - quoted-reply
+        - action-extraction
+      artifact_type:
+        - structured-data
+        - thread-summary
+        - extracted-actions
+    select:
+      primary: email-intelligence-engineer
+      support: []
+      workflow_node: execution
+
+  - id: fast_track_prompt_design
+    match:
+      mode:
+        - fast-track
+      any_domain_signals:
+        - prompt
+        - prompt-writing
+        - prompt-hardening
+        - prompt-tests
+        - output-schema
+      artifact_type:
+        - prompt
+        - prompt-spec
+        - prompt-test-plan
+    select:
+      primary: prompt-engineer
+      support: []
+      workflow_node: execution
+
+  - id: fast_track_multi_agent_design
+    match:
+      mode:
+        - fast-track
+      any_domain_signals:
+        - multi-agent
+        - workflow-sketch
+        - handoff
+        - role-boundaries
+        - recovery
+      artifact_type:
+        - workflow
+        - architecture
+        - routing-plan
+    select:
+      primary: multi-agent-systems-architect
+      support: []
+      workflow_node: execution
+
+  - id: fast_track_repo_onboarding
+    match:
+      mode:
+        - fast-track
+      any_domain_signals:
+        - repo-onboarding
+        - unfamiliar-repo
+        - entry-point-discovery
+        - codebase-map
+        - where-to-start
+      artifact_type:
+        - repo-map
+        - investigation
+        - onboarding-notes
+    select:
+      primary: context-scout
+      support: []
+      workflow_node: execution
+
+  - id: fast_track_docs
+    match:
+      mode:
+        - fast-track
+      any_domain_signals:
+        - readme
+        - guide
+        - docs
+        - handoff-doc
+      artifact_type:
+        - docs
+        - readme
+        - guide
+        - handoff-doc
+    select:
+      primary: writing-skills
+      support: []
+      workflow_node: execution
+
+  - id: fast_track_request_review
+    match:
+      mode:
+        - fast-track
+      any_domain_signals:
+        - review-request
+      artifact_type:
+        - code
+        - diff
+        - review-request
+    select:
+      primary: requesting-code-review
+      support: []
+      workflow_node: review
+      required_skill_overlays:
+        - architecture-review
+
+  - id: fast_track_receive_review
+    match:
+      mode:
+        - fast-track
+      any_domain_signals:
+        - review-feedback
+        - review-comments
+      artifact_type:
+        - code
+        - review-response
+    select:
+      primary: receiving-code-review
+      support: []
+      workflow_node: review
+
+  - id: email_extraction
+    match:
+      any_domain_signals:
+        - email
+        - eml
+        - mime
+        - mailbox-export
+        - forwarded-chain
+        - quoted-reply
+      artifact_type:
+        - structured-data
+        - thread-summary
+        - extracted-actions
+    select:
+      primary: email-intelligence-engineer
+      support: []
+      workflow_node: execution
+
+  - id: prompt_design
+    match:
+      any_domain_signals:
+        - prompt
+        - prompt-testing
+        - prompt-evaluation
+        - output-schema
+      artifact_type:
+        - prompt
+        - prompt-spec
+        - prompt-test-plan
+    select:
+      primary: prompt-engineer
+      support: []
+      workflow_node: execution
+
+  - id: prompt_for_email_task
+    match:
+      all_domain_signals:
+        - prompt
+        - email
+      artifact_type:
+        - prompt
+        - prompt-spec
+    select:
+      primary: prompt-engineer
+      support:
+        - email-intelligence-engineer
+      workflow_node: execution
+
+  - id: subagent_driven_development
+    match:
+      any_domain_signals:
+        - subagent-driven-development
+        - sdd
+        - isolated-track
+        - isolated-tracks
+        - decomposed-plan
+        - parallel-implementation
+      artifact_type:
+        - implementation
+        - execution
+        - plan
+        - execution-plan
+        - workflow
+        - architecture
+        - routing-plan
+    select:
+      primary: subagent-driven-development
+      support: []
+      workflow_node: decomposition_dispatch
+      handoff_notes:
+        - SDD is decomposition/child-dispatch control only; never a production runtime and never the acceptance process.
+        - Every child clones the parent dispatch_contract exactly for execution_required, runtime_overlay, and global_contract.
+        - A child cannot change validation_tier, required_gates, required_artifacts, or acceptance_owner; no local downgrade is allowed.
+        - Missing or invalid parent or child dispatch_contract is contract-invalid and must escalate without applying defaults.
+        - Implementers return evidence and advisory reviewers return recommendations; the single assigned acceptance owner alone decides final pass, retry, or rollback.
+        - Carry parent/child packet context through the existing Carbon–Hydrogen task-packet handoff; do not create a child schema or runtime lane.
+
+  - id: multi_agent_workflow
+    match:
+      any_domain_signals:
+        - multi-agent
+        - handoff
+        - topology
+        - trust-boundary
+        - recovery
+      artifact_type:
+        - workflow
+        - architecture
+        - routing-plan
+    select:
+      primary: multi-agent-systems-architect
+      support: []
+      workflow_node: framing_planning
+
+  - id: multi_agent_email_workflow
+    match:
+      all_domain_signals:
+        - multi-agent
+        - email
+      artifact_type:
+        - workflow
+        - architecture
+    select:
+      primary: multi-agent-systems-architect
+      support:
+        - email-intelligence-engineer
+      workflow_node: framing_planning
+
+  - id: multi_agent_prompt_workflow
+    match:
+      all_domain_signals:
+        - multi-agent
+        - prompt
+      artifact_type:
+        - workflow
+        - architecture
+    select:
+      primary: multi-agent-systems-architect
+      support:
+        - prompt-engineer
+      workflow_node: framing_planning
+
+  - id: repo_onboarding
+    match:
+      any_domain_signals:
+        - repo-onboarding
+        - unfamiliar-repo
+        - unclear-entry-points
+        - codebase-map
+      artifact_type:
+        - repo-map
+        - investigation
+        - onboarding-notes
+    select:
+      primary: context-scout
+      support: []
+      workflow_node: domain_classification
+
+  - id: oss_research
+    match:
+      any_domain_signals:
+        - oss-scout
+        - package-selection
+        - build-vs-buy
+        - library-comparison
+      artifact_type:
+        - comparison
+        - recommendation
+        - package-evaluation
+    select:
+      primary: oss-solution-scout
+      support: []
+      workflow_node: domain_classification
+
+  - id: marketing_page_design_direction
+    match:
+      any_domain_signals:
+        - landing-page
+        - marketing-site
+        - portfolio
+      artifact_type:
+        - design-direction
+        - ui-plan
+        - polished-ui
+        - frontend
+    select:
+      primary: design-taste-frontend
+      support:
+        - ui-ux-pro-max
+      workflow_node: framing_planning
+      handoff_notes:
+        - Apply the shared human-factors reference to interaction or content choices; do not force layouts from fixed item counts.
+        - Use `web-design-polish` as the orchestrator when the task spans strategy, DESIGN.md handoff, and implementation.
+
+  - id: design_direction
+    match:
+      any_domain_signals:
+        - ui
+        - ux
+        - redesign
+        - landing-page
+        - visual-polish
+      artifact_type:
+        - design-direction
+        - ui-plan
+        - polished-ui
+    select:
+      primary: ui-ux-pro-max
+      support: []
+      workflow_node: framing_planning
+      handoff_notes:
+        - Model user goals and product tasks before selecting a visual direction; keep marketing-page rules scoped to marketing surfaces.
+        - Use `web-design-polish` as the orchestrator when the task spans strategy, DESIGN.md handoff, and implementation.
+
+  - id: anti_overengineering_guard
+    match:
+      any_domain_signals:
+        - overengineering
+        - abstraction-creep
+        - dependency-temptation
+        - wrapper-for-native
+        - speculative-generalization
+        - yagni
+      artifact_type:
+        - implementation
+        - code
+        - frontend
+        - workflow
+        - plan
+    select:
+      primary: using-superpowers
+      support: []
+      workflow_node: intent_router
+      handoff_notes:
+        - Apply `ANTI_OVERENGINEERING_POLICY.md` before adding a dependency, abstraction, helper layer, or extra workflow stage.
+        - Prefer the smallest safe local change that satisfies the request.
+
+  - id: website_visual_concepts
+    match:
+      any_domain_signals:
+        - website-image-concept
+        - website-mockup
+        - landing-page-image
+        - web-visual-concept
+      artifact_type:
+        - image-comp
+        - image-generation
+        - visual-asset
+        - mockup
+    select:
+      primary: imagegen-frontend-web
+      support: []
+      workflow_node: execution
+      handoff_notes:
+        - This route produces website visual concepts or image comps; use `image-to-code` only when the requested deliverable is implemented UI.
+
+  - id: mobile_screen_concepts
+    match:
+      any_domain_signals:
+        - mobile-screen-concept
+        - app-screen-mockup
+        - mobile-image-concept
+      artifact_type:
+        - image-comp
+        - image-generation
+        - visual-asset
+        - mockup
+    select:
+      primary: imagegen-frontend-mobile
+      support: []
+      workflow_node: execution
+      handoff_notes:
+        - This route produces mobile screen concepts; an image does not verify implemented hit areas, focus behavior, or accessibility semantics.
+
+  - id: screenshot_to_ui
+    match:
+      any_domain_signals:
+        - screenshot-ui
+        - image-to-code
+      artifact_type:
+        - implementation
+        - frontend
+    select:
+      primary: image-to-code
+      support:
+        - visual-qa
+      workflow_node: execution
+      handoff_notes:
+        - Use this route when the deliverable is UI implementation from a screenshot. For image-only concepts, use the matching website or mobile visual-concept route.
+
+  - id: writing_docs
+    match:
+      any_domain_signals:
+        - docs
+        - readme
+        - guide
+        - handoff-doc
+      artifact_type:
+        - docs
+        - readme
+        - guide
+        - handoff-doc
+    select:
+      primary: writing-skills
+      support: []
+      workflow_node: execution
+
+  - id: planning_complex_work
+    match:
+      flags:
+        needs_planning: true
+      artifact_type:
+        - plan
+        - execution-plan
+    select:
+      primary: writing-plans
+      support: []
+      workflow_node: framing_planning
+
+  - id: execute_existing_plan
+    match:
+      any_domain_signals:
+        - execute-plan
+      artifact_type:
+        - implementation
+        - execution
+    select:
+      primary: executing-plans
+      support: []
+      workflow_node: execution
+      required_skill_overlays:
+        - architecture-review
+
+  - id: api_contract_review
+    match:
+      any_domain_signals:
+        - api-contract
+        - endpoint-drift
+        - cross-platform-api
+        - architecture-conformance
+        - contract-compatibility
+      artifact_type:
+        - api-contract
+        - architecture
+        - architecture-review
+        - integration-review
+        - repo-map
+        - investigation
+    select:
+      primary: api-contract-governance
+      support: []
+      workflow_node: verification
+      handoff_notes:
+        - Compare the observed code graph with explicit intended architecture and API contracts; a graph alone cannot establish conformance.
+        - Prefer the already-enabled codebase_memory MCP, verify index coverage, and fall back to source inspection when unavailable.
+        - Return PASS, FAIL, or UNKNOWN with file/symbol evidence and coverage limitations.
+
+  - id: api_contract_change
+    match:
+      any_domain_signals:
+        - api-change
+        - api-contract
+        - endpoint-drift
+        - cross-platform-api
+        - integration-contract
+      artifact_type:
+        - code
+        - implementation
+    select:
+      primary: test-driven-development
+      support:
+        - api-contract-governance
+      workflow_node: execution
+      validation_tier: multi_stage
+      required_skill_overlays:
+        - architecture-review
+      handoff_notes:
+        - Load architecture-review before implementation; keep test-driven-development as the primary execution owner and api-contract-governance as the API boundary support.
+        - Keep the implementation owner responsible for the code change; api-contract-governance maps consumers/providers and verifies the affected contracts and architecture edges.
+        - Use the project's existing lint, compatibility, architecture, and integration checks; do not install new tools.
+
+  - id: bugfix
+    match:
+      flags:
+        needs_debugging: true
+      any_domain_signals:
+        - bug
+        - failing-test
+        - regression
+        - unexplained-behavior
+    select:
+      primary: systematic-debugging
+      support: []
+      workflow_node: execution
+      validation_tier: standard
+      required_skill_overlays:
+        - architecture-review
+      required_gates:
+        - lightweight_sdd
+        - tdd_or_strongest_practical_test
+        - completion_verification
+      handoff_notes:
+        - Preserve the original symptom as a regression check.
+        - If the change crosses a subsystem, API, persistence, or user-journey boundary, escalate to multi_stage before implementation.
+
+  - id: behavior_change
+    match:
+      any_domain_signals:
+        - feature
+        - behavior-change
+        - implementation
+      artifact_type:
+        - code
+        - implementation
+    select:
+      primary: test-driven-development
+      support: []
+      workflow_node: execution
+      validation_tier: standard
+      required_skill_overlays:
+        - architecture-review
+      required_gates:
+        - lightweight_sdd
+        - tdd_or_strongest_practical_test
+        - completion_verification
+      handoff_notes:
+        - Load the architecture-review overlay before code changes; perform evidence-based impact and reuse triage, and grill only when its escalation criteria are met.
+        - If multiple subsystems, API, database, user-journey, or cross-service signals are present, escalate to multi_stage.
+        - If payment, authorization, compliance, regulated-data, security-sensitive, or high-consequence signals are present, escalate to high_risk.
+
+  - id: validation_standards
+    match:
+      any_domain_signals:
+        - sdd-validation
+        - ddd-validation
+        - bdd-validation
+        - validation-standard
+        - supply-chain-policy
+      artifact_type:
+        - validation-contract
+        - workflow
+        - architecture
+        - routing-plan
+    select:
+      primary: validation-standards
+      support:
+        - skill-gatekeeper
+      workflow_node: framing_planning
+      validation_tier: multi_stage
+      required_gates:
+        - sdd
+        - applicable_ddd
+        - applicable_bdd
+        - supply_chain_review
+        - completion_verification
+      handoff_notes:
+        - Keep the adapter tool-neutral and do not install external extensions automatically.
+        - Escalate to high_risk when the policy itself governs payment, authorization, compliance, or security-sensitive changes.
+
+  - id: request_review
+    match:
+      flags:
+        needs_review: true
+      any_domain_signals:
+        - review-request
+      artifact_type:
+        - code
+        - diff
+        - review-request
+    select:
+      primary: requesting-code-review
+      support: []
+      workflow_node: review
+      required_skill_overlays:
+        - architecture-review
+      handoff_notes:
+        - For repository code diffs, load architecture-review to check the frozen design/reuse criteria while keeping requesting-code-review as the review owner.
+
+  - id: process_review_feedback
+    match:
+      any_domain_signals:
+        - review-feedback
+        - review-comments
+      artifact_type:
+        - code
+        - review-response
+    select:
+      primary: receiving-code-review
+      support: []
+      workflow_node: review
+
+  - id: verify_completion
+    match:
+      any_domain_signals:
+        - verify
+        - completion
+      artifact_type:
+        - completed-work
+        - release-ready
+    select:
+      primary: verification-before-completion
+      support: []
+      workflow_node: verification
+
+defaults:
+  control_only_request:
+    primary: using-superpowers
+    support: []
+    execution_required: false
+    acceptance_owner: carbon
+    workflow_node: intent_router
+  tiny_obvious_question:
+    primary: using-superpowers
+    support: []
+    execution_required: true
+    execution_lane: direct
+    runtime_agent_type: current_model
+    runtime_model: current_model
+    runtime_reasoning_effort: inherited
+    acceptance_owner: current_model
+    independent_review_required: false
+    luna_eligible: false
+    luna_ineligibility_reason: tiny-or-no-aggregate-workload-benefit
+    compression_policy:
+      profile: user-facing
+      headroom: off
+      caveman: off
+      reasons:
+        - tiny-task
+        - context-light
+    workflow_node: intent_router
+  direct_low_risk_work:
+    primary: selected_semantic_agent
+    support: []
+    execution_required: true
+    execution_lane: direct
+    runtime_agent_type: current_model
+    runtime_model: current_model
+    runtime_reasoning_effort: inherited
+    acceptance_owner: current_model
+    independent_review_required: false
+    workflow_node: execution
+  delegated_or_reviewed_work:
+    primary: selected_semantic_agent
+    support: []
+    execution_required: true
+    execution_lane: delegated
+    runtime_agent_type: selected_semantic_agent_or_worker
+    runtime_model: concrete_model_resolved_from_explicit_domain_or_eligible_execution_policy
+    runtime_reasoning_effort: inherited_or_selected_effort
+    acceptance_owner: exactly_one_acceptance_process_or_qualified_independent_reviewer
+    independent_review_required: true
+    workflow_node: execution
+  unclear_repo_task:
+    primary: context-scout
+    support: []
+    compression_policy:
+      profile: tool-heavy-worker
+      headroom: on
+      caveman: lite
+      reasons:
+        - repo-onboarding
+        - investigation
+        - summary-friendly
+    workflow_node: domain_classification
+  ambiguous_multi_step_task:
+    primary: writing-plans
+    support: []
+    compression_policy:
+      profile: planner
+      headroom: on
+      caveman: full
+      reasons:
+        - planning
+        - multi-step
+        - handoff-friendly
+    workflow_node: framing_planning
+
+compression_policy_defaults:
+  profiles:
+    user-facing:
+      headroom: on
+      caveman: off
+      use_when:
+        - final-user-output
+        - explanation-heavy
+    planner:
+      headroom: on
+      caveman: full
+      use_when:
+        - planning
+        - dispatch
+        - handoff-setup
+    router:
+      headroom: on
+      caveman: full
+      use_when:
+        - routing
+        - classification
+        - next-step-selection
+    worker:
+      headroom: on
+      caveman: off
+      use_when:
+        - codegen
+        - spec-writing
+        - deep-debugging
+        - artifact-production
+    tool-heavy-worker:
+      headroom: on
+      caveman: lite
+      use_when:
+        - tool-heavy
+        - mcp-heavy
+        - doc-heavy
+        - log-triage
+    reviewer:
+      headroom: on
+      caveman: lite
+      use_when:
+        - review-summary
+        - concise-findings
+    verifier:
+      headroom: on
+      caveman: lite
+      use_when:
+        - verification-summary
+        - evidence-summary
+  signal_rules:
+    headroom_on_when_any:
+      - mcp-heavy
+      - tool-heavy
+      - doc-heavy
+      - long-session
+      - rag-heavy
+      - multi-step
+    caveman_full_when_any:
+      - routing
+      - planning
+      - dispatch
+    caveman_lite_when_any:
+      - triage-summary
+      - review-summary
+      - verification-summary
+    caveman_off_when_any:
+      - final-user-output
+      - codegen
+      - spec-writing
+      - pr-writing
+      - deep-debugging
+
+conflict_resolution:
+  order:
+    - prefer_security_auditor_when_security_signals_overlap
+    - choose_agent_closest_to_artifact
+    - choose_narrowest_valid_domain
+    - demote_others_to_support_agents
+  security_overlap_priority:
+    when_any_domain_signals:
+      - security-audit
+      - vuln-assessment
+      - exploitability
+      - auth-review
+      - session-review
+      - appsec
+    and_any_domain_signals:
+      - trust-boundary
+    prefer_primary: security-auditor
+    unless_artifact_type:
+      - workflow
+      - architecture
+  examples:
+    - request: Write a prompt to extract action items from emails
+      primary: prompt-engineer
+      support:
+        - email-intelligence-engineer
+    - request: Turn a mailbox export into structured tasks
+      primary: email-intelligence-engineer
+      support: []
+    - request: Design a workflow where one agent parses emails and another scores urgency
+      primary: multi-agent-systems-architect
+      support:
+        - email-intelligence-engineer
+        - prompt-engineer
+    - request: Redesign this landing page with a minimalist editorial feel
+      primary: design-taste-frontend
+      support:
+        - ui-ux-pro-max
+    - request: Produce a brand kit board for a new fintech product
+      primary: ui-ux-pro-max
+      support:
+        - writing-skills
+    - request: Review this third-party MCP server before I install it
+      primary: skill-gatekeeper
+      support: []
+    - request: Audit this repository for exploitable auth and session issues
+      primary: security-auditor
+      support: []

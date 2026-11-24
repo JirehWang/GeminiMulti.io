@@ -1,0 +1,445 @@
+{
+  "version": "1.0.0",
+  "root": "capabilities",
+  "capabilities": [
+    {
+      "id": "rohs-pdf-analysis",
+      "category": "company",
+      "sync_policy": "manual-approval-required",
+      "title": "RoHS PDF Analysis",
+      "path": "capabilities\\rohs-pdf-analysis",
+      "purpose": "判定 RoHS 與材料測試報告，從 PDF 證據抽取結果、核對 10 項限制物質，並產出可稽核的 Excel 結果。",
+      "domain_signals": [
+        "rohs",
+        "rohs-report",
+        "test-report",
+        "laboratory-report",
+        "material-test",
+        "substance-test",
+        "compliance-test",
+        "report-judgment",
+        "report-classification",
+        "pdf-test-report",
+        "iec-62321",
+        "2011-65-eu",
+        "2015-863"
+      ],
+      "artifact_types": [
+        "rohs-assessment",
+        "test-report-judgment",
+        "compliance-assessment",
+        "audit-workbook"
+      ],
+      "skills": [
+        "capabilities\\rohs-pdf-analysis\\SKILL.md"
+      ],
+      "docs": [],
+      "assets": [],
+      "dispatch": {
+        "mode": "delegate-router",
+        "primary_owner": "rohs-pdf-analysis",
+        "support_agents": [],
+        "entry_skills": [
+          "capabilities\\rohs-pdf-analysis\\SKILL.md"
+        ],
+        "execution_required": true,
+        "runtime_overlay": {
+          "mode": "hydrogen-only",
+          "controller": "root_neon",
+          "executor": {
+            "agent_type": "worker",
+            "reasoning_effort": "max",
+            "model_role": "hydrogen"
+          },
+          "acceptance_owner": "acceptance_process",
+          "acceptance_runtime": {
+            "agent_type": "worker",
+            "reasoning_effort": "max",
+            "model_role": "neon"
+          },
+          "alternate_executor": "none"
+        },
+        "global_contract": {
+          "validation_tier": "inherit-global",
+          "required_gates": [
+            "inherit-global"
+          ],
+          "required_artifacts": [
+            "inherit-global"
+          ],
+          "normalizer_source": "global.validation_tier_normalization",
+          "normalized": true
+        },
+        "handoff_notes": [
+          "全域路由：RoHS 一律由 Hydrogen 執行；Hydrogen dispatch 失敗即為 dispatch blocker，不得切換 executor；結果進入獨立驗收流程。",
+          "一般法規條文比較仍走 regulatory-comparison；只有涉及測試報告內容判定時才走本 capability。"
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "git-github",
+      "category": "daily",
+      "sync_policy": "default-cloud-sync",
+      "title": "Git And GitHub",
+      "path": "capabilities\\git-github",
+      "purpose": "Manage Git, GitHub, version-flow, push-time checks, and future repository-specialized skills.",
+      "domain_signals": [
+        "git",
+        "github",
+        "pr",
+        "pull-request",
+        "branch",
+        "commit",
+        "push",
+        "release",
+        "workflow-run"
+      ],
+      "artifact_types": [
+        "repo-state",
+        "release",
+        "pull-request",
+        "version-flow"
+      ],
+      "skills": [
+        "skills\\git-version-management\\SKILL.md"
+      ],
+      "docs": [
+        "capabilities\\git-github\\docs\\git-version-management-architecture.md"
+      ],
+      "assets": [],
+      "dispatch": {
+        "mode": "direct-skill",
+        "primary_owner": "git-version-management",
+        "support_agents": [],
+        "entry_skills": [
+          "skills\\git-version-management\\SKILL.md"
+        ],
+        "execution_required": true,
+        "runtime_overlay": {
+          "mode": "inherit-global",
+          "controller": "root_neon",
+          "executor": {
+            "agent_type": "worker",
+            "reasoning_effort": "inherit-global",
+            "model_role": "inherit-global"
+          },
+          "acceptance_owner": "acceptance_process",
+          "acceptance_runtime": {
+            "agent_type": "worker",
+            "reasoning_effort": "max",
+            "model_role": "neon"
+          },
+          "alternate_executor": "selected_semantic_executor_when_hydrogen_ineligible"
+        },
+        "global_contract": {
+          "validation_tier": "inherit-global",
+          "required_gates": [
+            "inherit-global"
+          ],
+          "required_artifacts": [
+            "inherit-global"
+          ],
+          "normalizer_source": "global.validation_tier_normalization",
+          "normalized": true
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "bible-devotional",
+      "category": "daily",
+      "sync_policy": "default-cloud-sync",
+      "title": "Bible Devotional",
+      "path": "capabilities\\bible-devotional",
+      "purpose": "Bible passage study, exegesis, biblical theology synthesis, spiritual formation application, discussion design, devotional packaging, and Bible-map slide workflows should route through the devotional orchestrator stack.",
+      "domain_signals": [
+        "bible",
+        "scripture",
+        "biblical",
+        "devotional",
+        "devotion",
+        "exegesis",
+        "hermeneutics",
+        "passage-study",
+        "authorial-intent",
+        "biblical-theology",
+        "redemptive-history",
+        "spiritual-formation",
+        "sermon-support",
+        "discussion-questions",
+        "bible-map",
+        "fhl"
+      ],
+      "artifact_types": [
+        "devotional",
+        "study-flow",
+        "teaching-notes",
+        "slides"
+      ],
+      "skills": [
+        "skills\\devotional-exegesis\\SKILL.md",
+        "skills\\biblical-theology-bridge\\SKILL.md",
+        "skills\\spiritual-formation-guide\\SKILL.md",
+        "skills\\devotional-question-architect\\SKILL.md",
+        "skills\\spiritual-slide-composer\\SKILL.md"
+      ],
+      "docs": [
+        "capabilities\\bible-devotional\\docs\\devotional-agent-blueprint.md",
+        "capabilities\\bible-devotional\\docs\\routing-notes.md"
+      ],
+      "assets": [
+        "agents\\devotional-orchestrator.toml"
+      ],
+      "dispatch": {
+        "mode": "delegate-router",
+        "primary_owner": "devotional-orchestrator",
+        "support_agents": [],
+        "entry_skills": [
+          "skills\\devotional-exegesis\\SKILL.md",
+          "skills\\biblical-theology-bridge\\SKILL.md",
+          "skills\\spiritual-formation-guide\\SKILL.md",
+          "skills\\devotional-question-architect\\SKILL.md",
+          "skills\\spiritual-slide-composer\\SKILL.md"
+        ],
+        "router_asset": "agents\\devotional-orchestrator.toml",
+        "router_doc": "capabilities\\bible-devotional\\docs\\routing-notes.md",
+        "execution_required": true,
+        "runtime_overlay": {
+          "mode": "inherit-global",
+          "controller": "root_neon",
+          "executor": {
+            "agent_type": "worker",
+            "reasoning_effort": "inherit-global",
+            "model_role": "inherit-global"
+          },
+          "acceptance_owner": "acceptance_process",
+          "acceptance_runtime": {
+            "agent_type": "worker",
+            "reasoning_effort": "max",
+            "model_role": "neon"
+          },
+          "alternate_executor": "selected_semantic_executor_when_hydrogen_ineligible"
+        },
+        "global_contract": {
+          "validation_tier": "inherit-global",
+          "required_gates": [
+            "inherit-global"
+          ],
+          "required_artifacts": [
+            "inherit-global"
+          ],
+          "normalizer_source": "global.validation_tier_normalization",
+          "normalized": true
+        },
+        "handoff_notes": [
+          "Use the capability-local orchestrator instead of re-encoding devotional dispatch in the top-level router."
+        ]
+      },
+      "children": []
+    },
+    {
+      "id": "outlook-mail-analysis",
+      "category": "company",
+      "sync_policy": "manual-approval-required",
+      "title": "Outlook Mail Analysis",
+      "path": "capabilities\\outlook-mail-analysis",
+      "purpose": "Analyze exported Outlook mail datasets, compute reply timing and unreplied threads, and answer repeated folder-level email analysis questions through structured reports rather than full raw mailbox rereads.",
+      "domain_signals": [
+        "outlook",
+        "mailbox",
+        "mail-analysis",
+        "email-analysis",
+        "reply-timing",
+        "unreplied-thread",
+        "thread-summary",
+        "eml",
+        "msg",
+        "mail-report",
+        "folder-analysis"
+      ],
+      "artifact_types": [
+        "mail-report",
+        "thread-summary",
+        "reply-analysis"
+      ],
+      "skills": [
+        "skills\\outlook-mail-analysis-agent\\SKILL.md"
+      ],
+      "docs": [
+        "capabilities\\outlook-mail-analysis\\docs\\routing-notes.md"
+      ],
+      "assets": [],
+      "dispatch": {
+        "mode": "direct-skill",
+        "primary_owner": "outlook-mail-analysis-agent",
+        "support_agents": [],
+        "entry_skills": [
+          "skills\\outlook-mail-analysis-agent\\SKILL.md"
+        ],
+        "router_doc": "capabilities\\outlook-mail-analysis\\docs\\routing-notes.md",
+        "execution_required": true,
+        "runtime_overlay": {
+          "mode": "inherit-global",
+          "controller": "root_neon",
+          "executor": {
+            "agent_type": "worker",
+            "reasoning_effort": "inherit-global",
+            "model_role": "inherit-global"
+          },
+          "acceptance_owner": "acceptance_process",
+          "acceptance_runtime": {
+            "agent_type": "worker",
+            "reasoning_effort": "max",
+            "model_role": "neon"
+          },
+          "alternate_executor": "selected_semantic_executor_when_hydrogen_ineligible"
+        },
+        "global_contract": {
+          "validation_tier": "inherit-global",
+          "required_gates": [
+            "inherit-global"
+          ],
+          "required_artifacts": [
+            "inherit-global"
+          ],
+          "normalizer_source": "global.validation_tier_normalization",
+          "normalized": true
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "regulatory-comparison",
+      "category": "company",
+      "sync_policy": "manual-approval-required",
+      "title": "Regulatory Comparison",
+      "path": "capabilities\\regulatory-comparison",
+      "purpose": "Regulatory lookup, customer/internal control extraction, and gap analysis.",
+      "domain_signals": [
+        "regulation",
+        "compliance",
+        "ppwr",
+        "rohs",
+        "reach",
+        "pfas",
+        "tsca",
+        "batteries",
+        "packaging",
+        "conflict-minerals",
+        "gap-analysis"
+      ],
+      "artifact_types": [
+        "comparison",
+        "gap-analysis",
+        "control-mapping"
+      ],
+      "skills": [
+        "skills\\regulation-lookup-comparator\\SKILL.md"
+      ],
+      "docs": [],
+      "assets": [],
+      "dispatch": {
+        "mode": "direct-skill",
+        "primary_owner": "regulation-lookup-comparator",
+        "support_agents": [],
+        "entry_skills": [
+          "skills\\regulation-lookup-comparator\\SKILL.md"
+        ],
+        "execution_required": true,
+        "runtime_overlay": {
+          "mode": "inherit-global",
+          "controller": "root_neon",
+          "executor": {
+            "agent_type": "worker",
+            "reasoning_effort": "inherit-global",
+            "model_role": "inherit-global"
+          },
+          "acceptance_owner": "acceptance_process",
+          "acceptance_runtime": {
+            "agent_type": "worker",
+            "reasoning_effort": "max",
+            "model_role": "neon"
+          },
+          "alternate_executor": "selected_semantic_executor_when_hydrogen_ineligible"
+        },
+        "global_contract": {
+          "validation_tier": "inherit-global",
+          "required_gates": [
+            "inherit-global"
+          ],
+          "required_artifacts": [
+            "inherit-global"
+          ],
+          "normalizer_source": "global.validation_tier_normalization",
+          "normalized": true
+        }
+      },
+      "children": []
+    },
+    {
+      "id": "mail-requirements",
+      "category": "company",
+      "sync_policy": "manual-approval-required",
+      "title": "Mail Requirements",
+      "path": "capabilities\\mail-requirements",
+      "purpose": "Requirement-to-mailsending workflow generation for supplier communication.",
+      "domain_signals": [
+        "mail-requirement",
+        "mailsending",
+        "msg",
+        "conflict-minerals-mail",
+        "cmrt",
+        "emrt",
+        "supplier-mail-template"
+      ],
+      "artifact_types": [
+        "mail-template",
+        "workflow",
+        "requirements-breakdown"
+      ],
+      "skills": [
+        "skills\\mail-requirement-workflow-agent\\SKILL.md"
+      ],
+      "docs": [],
+      "assets": [],
+      "dispatch": {
+        "mode": "direct-skill",
+        "primary_owner": "mail-requirement-workflow-agent",
+        "support_agents": [],
+        "entry_skills": [
+          "skills\\mail-requirement-workflow-agent\\SKILL.md"
+        ],
+        "execution_required": true,
+        "runtime_overlay": {
+          "mode": "inherit-global",
+          "controller": "root_neon",
+          "executor": {
+            "agent_type": "worker",
+            "reasoning_effort": "inherit-global",
+            "model_role": "inherit-global"
+          },
+          "acceptance_owner": "acceptance_process",
+          "acceptance_runtime": {
+            "agent_type": "worker",
+            "reasoning_effort": "max",
+            "model_role": "neon"
+          },
+          "alternate_executor": "selected_semantic_executor_when_hydrogen_ineligible"
+        },
+        "global_contract": {
+          "validation_tier": "inherit-global",
+          "required_gates": [
+            "inherit-global"
+          ],
+          "required_artifacts": [
+            "inherit-global"
+          ],
+          "normalizer_source": "global.validation_tier_normalization",
+          "normalized": true
+        }
+      },
+      "children": []
+    }
+  ]
+}

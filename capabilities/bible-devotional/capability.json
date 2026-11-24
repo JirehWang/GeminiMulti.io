@@ -1,0 +1,21 @@
+{
+  "id": "bible-devotional",
+  "title": "Bible Devotional",
+  "path": "capabilities\\bible-devotional",
+  "purpose": "Tree node for Bible study and devotional workflows routed through the devotional orchestrator and its staged theology skills.",
+  "skills": [
+    "skills\\devotional-exegesis\\SKILL.md",
+    "skills\\biblical-theology-bridge\\SKILL.md",
+    "skills\\spiritual-formation-guide\\SKILL.md",
+    "skills\\devotional-question-architect\\SKILL.md",
+    "skills\\spiritual-slide-composer\\SKILL.md"
+  ],
+  "docs": [
+    "capabilities\\bible-devotional\\docs\\devotional-agent-blueprint.md",
+    "capabilities\\bible-devotional\\docs\\routing-notes.md"
+  ],
+  "assets": [
+    "agents\\devotional-orchestrator.toml"
+  ],
+  "children": []
+}

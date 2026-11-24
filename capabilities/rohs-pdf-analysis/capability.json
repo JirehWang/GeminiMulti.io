@@ -1,0 +1,67 @@
+{
+  "id": "rohs-pdf-analysis",
+  "title": "RoHS PDF Analysis",
+  "path": "capabilities\\rohs-pdf-analysis",
+  "purpose": "判定 RoHS 與材料測試報告，從 PDF 證據抽取結果、核對 10 項限制物質，並產出可稽核的 Excel 結果。",
+  "domain_signals": [
+    "rohs",
+    "rohs-report",
+    "test-report",
+    "laboratory-report",
+    "material-test",
+    "substance-test",
+    "compliance-test",
+    "report-judgment",
+    "report-classification",
+    "pdf-test-report",
+    "iec-62321",
+    "2011-65-eu",
+    "2015-863"
+  ],
+  "artifact_types": [
+    "rohs-assessment",
+    "test-report-judgment",
+    "compliance-assessment",
+    "audit-workbook"
+  ],
+  "skills": [
+    "capabilities\\rohs-pdf-analysis\\SKILL.md"
+  ],
+  "docs": [],
+  "assets": [],
+  "dispatch": {
+    "mode": "delegate-router",
+    "primary_owner": "rohs-pdf-analysis",
+    "support_agents": [],
+    "entry_skills": [
+      "capabilities\\rohs-pdf-analysis\\SKILL.md"
+    ],
+    "execution_required": true,
+    "runtime_overlay": {
+      "controller": "root_neon",
+      "executor": {
+        "agent_type": "worker",
+        "reasoning_effort": "low",
+        "model_role": "hydrogen"
+      },
+      "acceptance_owner": "acceptance_process",
+      "acceptance_runtime": {
+        "agent_type": "worker",
+        "reasoning_effort": "max",
+        "model_role": "neon"
+      },
+      "alternate_executor": "none"
+    },
+    "global_contract": {
+      "validation_tier": "required",
+      "required_gates": "required",
+      "required_artifacts": "required",
+      "normalizer_source": "global.validation_tier_normalization"
+    },
+    "handoff_notes": [
+      "全域路由：RoHS 一律由 Hydrogen 執行；Hydrogen dispatch 失敗即為 dispatch blocker，不得切換 executor；結果進入獨立驗收流程。",
+      "一般法規條文比較仍走 regulatory-comparison；只有涉及測試報告內容判定時才走本 capability。"
+    ]
+  },
+  "children": []
+}

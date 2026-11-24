@@ -1,0 +1,14 @@
+{
+  "id": "git-github",
+  "title": "Git And GitHub",
+  "path": "capabilities\\git-github",
+  "purpose": "Tree node for Git and GitHub specialized skills and supporting documents.",
+  "skills": [
+    "skills\\git-version-management\\SKILL.md"
+  ],
+  "docs": [
+    "capabilities\\git-github\\docs\\git-version-management-architecture.md"
+  ],
+  "assets": [],
+  "children": []
+}

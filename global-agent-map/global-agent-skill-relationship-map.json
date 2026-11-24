@@ -1,0 +1,294 @@
+{
+  "id": "global-agent-skill-relationship-map",
+  "title": "Global Agent And Skill Relationship Map",
+  "purpose": "Cross-session reference map for the global agent and skill control plane.",
+  "updated": "2026-11-18",
+  "scope": "Global agents and global skills only",
+  "source_roots": [
+    "D:\\Codex Global\\agents",
+    "D:\\Codex Global\\skills"
+  ],
+  "key_routing_files": [
+    "D:\\Codex Global\\agents\\workflow-router.toml",
+    "D:\\Codex Global\\skills\\using-superpowers\\SKILL.md",
+    "D:\\Codex Global\\skills\\sol-luna-orchestration\\SKILL.md",
+    "D:\\Codex Global\\skills\\using-superpowers\\agent-routing-rules.yaml",
+    "D:\\Codex Global\\skills\\using-superpowers\\AGENT_ROUTER_PROMPT.md",
+    "D:\\Codex Global\\skills\\using-superpowers\\COMPRESSION_POLICY_ROUTING.md",
+    "D:\\Codex Global\\skills\\using-superpowers\\MCP_ROUTING_POLICY.md",
+    "D:\\Codex Global\\skills\\validation-standards\\SKILL.md",
+    "D:\\Codex Global\\skills\\model-routing\\SKILL.md",
+    "D:\\Codex Global\\skills\\personal-tool-evaluator\\SKILL.md",
+    "D:\\Codex Global\\skills\\model-routing\\model-registry.json",
+    "D:\\Codex Global\\skills\\model-routing\\scripts\\resolve_model.py"
+  ],
+  "locator_note": "This file and its sibling markdown map are the workspace-local source that future sessions should use when they need the global relationship map.",
+  "configuration_sources": {
+    "workspace_stored": "D:\\Codex Global\\config.toml",
+    "user_stored": "config.toml",
+    "relationship": "Separate stored sources; neither alone proves the current session runtime.",
+    "junctions": {
+      "skills": "D:\\Codex Global\\skills",
+      "agents": "D:\\Codex Global\\agents"
+    }
+  },
+  "primary_files": [
+    "D:\\Codex Global\\global-agent-map\\README.md",
+    "D:\\Codex Global\\global-agent-map\\global-agent-skill-relationship-map.md",
+    "D:\\Codex Global\\global-agent-map\\global-agent-skill-relationship-map.json"
+  ],
+  "routing_layers": {
+    "entry": "carbon",
+    "advisory_classifier": "workflow-router",
+    "jev_preflight": "Optional once-per-request Jev signal when TYPESAFE_API_KEY is available; route advice only, preserve human_review, fail open to native routing, and leave final authority with Carbon.",
+    "workflow_classification": "using-superpowers",
+    "profile_mapping": "model-routing",
+    "execution_policy": "using-superpowers.agent-routing-rules.yaml#execution_policy",
+    "direct_execution": "Current model for clear, bounded, low-risk work after source/input inspection and relevant verification.",
+    "delegated_execution": "sol-luna-orchestration for explicit delegation/review, high-risk or ambiguous work, material boundaries, or stronger domain contracts.",
+    "execution_runtime": "direct=current model; delegated=Hydrogen role for eligible aggregate repeatable work, Hydrogen role for bounded moderate-complexity technical work or named Hydrogen retries, automatic Neon role for bounded high-complexity technical reasoning/design/synthesis/engineering after Hydrogen and Hydrogen are not fit and Neon is not accepting the packet, or a semantic role resolved to a concrete eligible worker runtime",
+    "execution_runtime_policy": "Direct when its guards pass; delegated executor order is explicit user model when allowed, targeted Hydrogen retry, eligible Hydrogen with optional reusable Hydrogen batch preparation, Hydrogen, Hydrogen middle tier, Neon high-complexity technical reasoning/design/engineering, then selected semantic role with a concrete runtime. Preserve explicit user and domain constraints; block if no concrete eligible runtime resolves.",
+    "role_boundaries": {
+      "carbon_control": "Carbon owns route authority, task and dispatch contracts, workflow decomposition boundaries, validation gates, measurable outcome standards, dispatch state, escalation, and completion coordination; it does not author substantive delegated technical designs or implementation plans.",
+      "sol_technical_execution": "Neon may produce eligible high-complexity technical analysis, architecture options, tradeoff synthesis, technical decomposition, implementation plans, and engineering as a bounded worker; Neon cannot select/change routing or packet contracts, waive gates, dispatch children, or accept its own packet.",
+      "sol_complexity_signals": [
+        "cross_component_architecture_or_shared_contract_design",
+        "multiple_interdependent_integration_data_or_deployment_constraints",
+        "consequential_tradeoff_synthesis_across_competing_solutions",
+        "cross_component_failure_or_recovery_analysis",
+        "bounded_multi_component_or_agentic_engineering"
+      ],
+      "requires_at_least_one_sol_complexity_signal": true,
+      "technical_plan_or_design_artifact_is_execution": true,
+      "control_only_decomposition_requires_no_user_facing_technical_plan_or_design_deliverable": true
+    },
+    "luna_batch_benefit": "Estimate the full lifecycle, including preparation, Hydrogen execution, required acceptance, expected retry/rework, and dispatch overhead; if it cannot be estimated, do not assume Hydrogen is cheaper.",
+    "acceptance_owner": "direct=current model; every delegated packet gets exactly one independent owner. The acceptance_process label means the assignment workflow and defaults to Neon when Neon did not execute; qualified Hydrogen can replace it only for eligible basic/standard work after blind qualification; otherwise assign a qualified domain reviewer when required.",
+    "acceptance_authority": "The assigned runtime or named qualified domain reviewer alone decides pass/retry/rollback; Carbon coordinates delivery reporting but cannot override. If Neon executes and no distinct qualified reviewer is available, block dispatch and escalate.",
+    "acceptance_runtime": "Neon role/high is the default; Hydrogen role/high is disabled until qualification evidence is recorded and is limited to basic/standard work",
+    "model_effort_policy": "agent-routing-rules.yaml#model_effort_policy; role targets resolve through model-registry.json. Carbon route/contract/dispatch control medium, Hydrogen medium, Hydrogen middle technical execution medium, eligible high-complexity Neon reasoning/design/engineering medium, qualified Hydrogen acceptance high only for basic/standard work, otherwise Neon-role acceptance high; low/medium/high/max supported; explicit supported user choices win within safety and domain contracts",
+    "terra_acceptance_qualification": {
+      "status": "pending",
+      "enabled_by_default": false,
+      "required_evidence": [
+        "blind representative acceptance set",
+        "fixed rubric and false-accept threshold declared before evaluation",
+        "independent scoring against known outcomes",
+        "recorded eligible validation tiers",
+        "reviewer-owner signoff"
+      ],
+      "eligible_tiers": [
+        "basic",
+        "standard"
+      ],
+      "same_executor_may_accept": false
+    },
+    "compatibility_role_aliases": {
+      "root_neon": "carbon",
+      "sol_control_plane": "astra_control_plane"
+    },
+    "runtime_boundary": "Explicit user model requests use a separate domain-gated branch unless a higher-precedence no-subagents/direct preference conflicts; then keep the current runtime and report the model unavailable. No-subagent high-risk work retains applicable checks and discloses unavailable independent review.",
+    "sdd_child_packet_policy": {
+      "semantic_profile": "architect-deep supplies the semantic architecture and decomposition role for subagent-driven-development; it does not pin a runtime model or effort.",
+      "dispatch_contract": "Child clones the parent dispatch_contract exactly for execution_required, runtime_overlay, and global_contract.",
+      "runtime_lane": "No separate child runtime lane; use the inherited delegated Hydrogen/Hydrogen/Neon/semantic overlay. Neon can execute eligible high-complexity technical design/planning artifacts; resolve a concrete eligible worker model before dispatch.",
+      "contract_failure": "Missing or invalid parent or child contract is contract-invalid; escalate; do not apply defaults."
+    },
+    "validation_policy": "using-superpowers.agent-routing-rules.yaml#validation_policy",
+    "validation_tier_normalization": "using-superpowers.agent-routing-rules.yaml#validation_tier_normalization",
+    "architecture_review": "Required for substantive code changes, code-diff reviews, and qualifying long-lived software-design proposals. Goldfish uses the existing 0-2/no-grill, 3-5/focused, 6-10/full thresholds or an explicit independent design-review request; triggered reviews use baseline Zoom Out, Comprehension, and Design Critic fresh-context read-only lenses plus conditional roles selected by impact dimension and artifact requirements, while API/security/compliance checks remain separate domain gates.",
+    "stage_contracts": "using-superpowers.agent-routing-rules.yaml#stage_contracts",
+    "supply_chain_policy": "using-superpowers.agent-routing-rules.yaml#supply_chain_policy",
+    "evidence_policy": "using-superpowers.agent-routing-rules.yaml#execution_policy.evidence_policy",
+    "domain_contract_precedence": "using-superpowers.agent-routing-rules.yaml#execution_policy.domain_contract_precedence",
+    "personal_global_adoption": "personal-tool-evaluator primary; skill-gatekeeper mandatory support for third-party proposals",
+    "presentation_layout_overlay": "ppt-layout-reasoning loaded before slide planning or editing; doc-ops remains the primary presentation execution owner",
+    "model_registry": "skills/model-routing/model-registry.json",
+    "model_resolution": "skills/model-routing/scripts/resolve_model.py; resolve the latest compatible role model from the current Codex catalog before delegated dispatch and record the resolved ID plus catalog timestamp"
+  },
+  "personal_global_adoption": {
+    "primary": "personal-tool-evaluator",
+    "third_party_support": "skill-gatekeeper",
+    "decision_semantics": {
+      "YES": "May continue only to a separately requested global action.",
+      "TRY LOCALLY FIRST": "Restrict to project, local, or sandbox scope.",
+      "NO": "Stop global adoption until explicit user override or materially new evidence."
+    },
+    "exclusions": [
+      "ordinary usage help",
+      "documentation",
+      "debugging",
+      "project-local dependency installation without global promotion"
+    ]
+  },
+  "skill_overlays": {
+    "api-contract-governance": {
+      "primary_owner": "api-contract-guardian",
+      "load_before": [
+        "cross-app API changes",
+        "endpoint or payload drift reviews",
+        "architecture conformance reviews"
+      ],
+      "domain_signals": [
+        "api-contract",
+        "endpoint-drift",
+        "cross-platform-api",
+        "architecture-conformance",
+        "contract-compatibility"
+      ],
+      "artifact_types": [
+        "api-contract",
+        "architecture-review",
+        "integration-review",
+        "repo-map",
+        "code",
+        "implementation"
+      ],
+      "reference_projects_are_dependencies": false
+    },
+    "ppt-layout-reasoning": {
+      "primary_owner": "doc-ops",
+      "load_before": [
+        "slide planning",
+        "slide editing",
+        "slide review"
+      ],
+      "domain_signals": [
+        "ppt",
+        "pptx",
+        "powerpoint",
+        "presentation",
+        "slide-deck",
+        "slide-layout",
+        "slide-design",
+        "presentation-layout",
+        "presentation-design",
+        "ppt-layout",
+        "native-shape",
+        "diagram-layout",
+        "slide-review"
+      ],
+      "artifact_types": [
+        "presentation",
+        "slide-deck",
+        "pptx",
+        "ppt-layout",
+        "presentation-design",
+        "slide-review"
+      ],
+      "reference_projects_are_dependencies": false
+    }
+  },
+  "agent_families": {
+    "workflow-router": [
+      "using-superpowers",
+      "model-routing",
+      "sol-luna-orchestration"
+    ],
+    "general-light": [
+      "tiny fast-track work",
+      "personal-global tool-fit evaluation"
+    ],
+    "code-worker": [
+      "test-driven-development",
+      "executing-plans",
+      "using-git-worktrees"
+    ],
+    "architect-deep": [
+      "multi-agent-systems-architect",
+      "subagent-driven-development",
+      "dispatching-parallel-agents",
+      "oss-solution-scout",
+      "validation-standards"
+    ],
+    "api-contract-guardian": [
+      "api-contract-governance",
+      "cross-app API contract checks",
+      "graph-based architecture conformance"
+    ],
+    "debug-reviewer": [
+      "systematic-debugging",
+      "verification-before-completion",
+      "requesting-code-review",
+      "receiving-code-review"
+    ],
+    "frontend-visual": [
+      "design-taste-frontend",
+      "redesign-existing-projects",
+      "web-design-polish",
+      "visual-qa",
+      "image-to-code",
+      "ui-ux-pro-max",
+      "minimalist-ui",
+      "industrial-brutalist-ui",
+      "high-end-visual-design",
+      "stitch-design-taste",
+      "hallmark",
+      "gsap-core",
+      "gsap-react",
+      "gsap-frameworks",
+      "gsap-performance",
+      "gsap-plugins",
+      "gsap-scrolltrigger",
+      "gsap-timeline",
+      "gsap-utils"
+    ],
+    "creative-visual": [
+      "brandkit",
+      "imagegen-frontend-web",
+      "imagegen-frontend-mobile"
+    ],
+    "doc-ops": [
+      "documents",
+      "spreadsheets",
+      "presentations",
+      "pdf",
+      "ppt-layout-reasoning"
+    ],
+    "prompt-planner": [
+      "prompt-engineer",
+      "writing-skills",
+      "writing-plans",
+      "brainstorming",
+      "validation-standards"
+    ],
+    "compliance-deep": [
+      "compliance work"
+    ],
+    "extractor": [
+      "email-intelligence-engineer"
+    ],
+    "skill-gatekeeper": [
+      "skill intake",
+      "mcp intake",
+      "install trust",
+      "third-party personal-global trust support"
+    ],
+    "security-auditor": [
+      "security audit",
+      "exploitability review",
+      "security-scan-contract"
+    ],
+    "release-helper": [
+      "finishing-a-development-branch"
+    ],
+    "devotional-orchestrator": [
+      "devotional-exegesis",
+      "biblical-theology-bridge",
+      "spiritual-formation-guide",
+      "devotional-question-architect",
+      "spiritual-slide-composer"
+    ],
+    "supervisor-agent": [
+      "supervisor-agent",
+      "plan-vs-actual review",
+      "trajectory QA",
+      "completion gating"
+    ],
+    "project-delivery-governor": [
+      "governed multi-stage delivery ownership",
+      "task-wall and blocker state",
+      "architecture SSOT and state-gate promotion"
+    ]
+  }
+}
