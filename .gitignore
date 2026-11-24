@@ -10,6 +10,14 @@
 !agents/**
 !capabilities/
 !capabilities/**
+capabilities/rohs-pdf-analysis/
+capabilities/rohs-pdf-analysis/**
+capabilities/regulatory-comparison/
+capabilities/regulatory-comparison/**
+capabilities/outlook-mail-analysis/
+capabilities/outlook-mail-analysis/**
+capabilities/mail-requirements/
+capabilities/mail-requirements/**
 !global-agent-map/
 !global-agent-map/**
 !rules/
