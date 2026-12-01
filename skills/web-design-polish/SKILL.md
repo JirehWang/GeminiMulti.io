@@ -61,6 +61,7 @@ Carry the Palette Contract into `DESIGN.md`'s `Color Tokens` section. Treat it a
 
 Use Taste Skill only when implementation or polish begins:
 
+- `modern-web-guidance`: consult first for modern HTML, CSS, and client-side JS patterns/fallbacks (if Node.js < 22 blocks its CLI, read the plugin's local `guides/` directory).
 - `design-taste-frontend`: default anti-generic frontend quality layer.
 - `redesign-existing-projects`: existing site/codebase redesigns.
 - `image-to-code`: screenshot/reference-image-first work.

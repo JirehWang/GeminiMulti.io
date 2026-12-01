@@ -33,10 +33,10 @@ When routing, choose the profile first. Follow `MODEL.md` or `antigravity-model-
 | --- | --- |
 | `using-superpowers`, `model-routing` | `workflow-router` |
 | Tiny fast-track, simple Q&A, low-risk local edits | `general-light` |
-| `test-driven-development`, `executing-plans`, `using-git-worktrees` | `code-worker` |
+| `test-driven-development`, `executing-plans`, `using-git-worktrees`, `chrome-extensions` | `code-worker` |
 | `multi-agent-systems-architect`, `subagent-driven-development`, `dispatching-parallel-agents`, `oss-solution-scout` | `architect-deep` |
 | `systematic-debugging`, `verification-before-completion`, `requesting-code-review`, `receiving-code-review` | `debug-reviewer` |
-| `design-taste-frontend`, `redesign-existing-projects`, `web-design-polish`, `visual-qa`, `image-to-code`, `ui-ux-pro-max` | `frontend-visual` |
+| `modern-web-guidance`, `design-taste-frontend`, `redesign-existing-projects`, `web-design-polish`, `visual-qa`, `image-to-code`, `ui-ux-pro-max` | `frontend-visual` |
 | `brandkit`, image generation planning, frontend image prompts | `creative-visual` |
 | Documents, spreadsheets, presentations, PDFs, templates | `doc-ops` |
 | `prompt-engineer`, `writing-skills`, `writing-plans`, `brainstorming`, skill/plugin authoring | `prompt-planner` |

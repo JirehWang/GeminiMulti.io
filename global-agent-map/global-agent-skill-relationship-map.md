@@ -283,6 +283,7 @@ executor and acceptance owner.
 - `test-driven-development` -> `code-worker`
 - `executing-plans` -> `code-worker`
 - `using-git-worktrees` -> `code-worker`
+- `chrome-extensions` -> `code-worker` (plugin skill)
 
 ### Architecture and orchestration
 
@@ -309,6 +310,7 @@ executor and acceptance owner.
 
 ### Frontend and design
 
+- `modern-web-guidance` -> `frontend-visual` (plugin skill; consult first for HTML/CSS/client-side JS)
 - `design-taste-frontend` -> `frontend-visual`
 - `redesign-existing-projects` -> `frontend-visual`
 - `web-design-polish` -> `frontend-visual`

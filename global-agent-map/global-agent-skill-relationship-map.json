@@ -192,7 +192,8 @@
     "code-worker": [
       "test-driven-development",
       "executing-plans",
-      "using-git-worktrees"
+      "using-git-worktrees",
+      "chrome-extensions"
     ],
     "architect-deep": [
       "multi-agent-systems-architect",
@@ -213,6 +214,7 @@
       "receiving-code-review"
     ],
     "frontend-visual": [
+      "modern-web-guidance",
       "design-taste-frontend",
       "redesign-existing-projects",
       "web-design-polish",

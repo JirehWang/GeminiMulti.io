@@ -774,6 +774,7 @@ global_categories:
     - doc-ops
     - ppt-layout-reasoning
   frontend_design:
+    - modern-web-guidance
     - design-taste-frontend
     - redesign-existing-projects
     - web-design-polish
@@ -948,6 +949,8 @@ workflow_nodes:
       - skill-gatekeeper
       - security-auditor
       - design-taste-frontend
+      - modern-web-guidance
+      - chrome-extensions
       - redesign-existing-projects
       - web-design-polish
       - visual-qa
@@ -963,6 +966,8 @@ workflow_nodes:
       - security-auditor
       - security-scan-contract
       - design-taste-frontend
+      - modern-web-guidance
+      - chrome-extensions
       - ui-ux-pro-max
       - web-design-polish
       - email-intelligence-engineer
@@ -1001,6 +1006,8 @@ workflow_nodes:
       - api-contract-governance
       - security-auditor
       - design-taste-frontend
+      - modern-web-guidance
+      - chrome-extensions
       - redesign-existing-projects
       - web-design-polish
       - visual-qa
@@ -1620,6 +1627,28 @@ route_rules:
       handoff_notes:
         - Model user goals and product tasks before selecting a visual direction; keep marketing-page rules scoped to marketing surfaces.
         - Use `web-design-polish` as the orchestrator when the task spans strategy, DESIGN.md handoff, and implementation.
+
+  - id: chrome_extensions
+    match:
+      any_domain_signals:
+        - chrome-extension
+        - browser-extension
+        - manifest-v3
+        - manifest.json
+        - content-script
+        - side-panel
+        - chrome-web-store
+      artifact_type:
+        - implementation
+        - code
+        - frontend
+    select:
+      primary: chrome-extensions
+      support:
+        - modern-web-guidance
+      workflow_node: execution
+      handoff_notes:
+        - Follow Manifest V3 best practices; consult `modern-web-guidance` for extension UI/HTML/CSS/client-side JS (using local `guides/` if Node.js < 22).
 
   - id: anti_overengineering_guard
     match:
