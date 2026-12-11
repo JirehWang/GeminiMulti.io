@@ -1,0 +1,57 @@
+{
+  "id": "python-to-rust",
+  "title": "Python to Rust Incremental Migration",
+  "path": "capabilities\\python-to-rust",
+  "purpose": "以漸進式熱點遷移與差分驗證（PyO3 + maturin + behavior replay gate）將效能瓶頸或指定 Python 模組安全改寫為 Rust。",
+  "domain_signals": [
+    "python-to-rust",
+    "rust-port",
+    "pyo3",
+    "maturin",
+    "rust-anything",
+    "hot-path-rewrite",
+    "python-extension",
+    "differential-testing"
+  ],
+  "artifact_types": [
+    "rust-extension",
+    "migration-plan",
+    "parity-report",
+    "benchmark-report"
+  ],
+  "skills": [
+    "capabilities\\python-to-rust\\SKILL.md"
+  ],
+  "docs": [],
+  "assets": [],
+  "dispatch": {
+    "mode": "direct-skill",
+    "primary_owner": "code-worker",
+    "support_agents": [
+      "architect-deep",
+      "debug-reviewer"
+    ],
+    "entry_skills": [
+      "capabilities\\python-to-rust\\SKILL.md"
+    ],
+    "execution_required": true,
+    "runtime_overlay": {
+      "mode": "inherit-global"
+    },
+    "global_contract": {
+      "validation_tier": "inherit-global",
+      "required_gates": [
+        "inherit-global"
+      ],
+      "required_artifacts": [
+        "inherit-global"
+      ],
+      "normalizer_source": "global.validation_tier_normalization"
+    },
+    "handoff_notes": [
+      "改寫前先確認本機已備妥 rustc / cargo / maturin（Windows 需 MSVC Build Tools）；缺少工具鏈時立即回報 blocker。",
+      "禁止一次全量重寫或無基準數據宣稱加速；每個遷移單元須通過行為等價（differential test / gate）與前後 benchmark 對比。"
+    ]
+  },
+  "children": []
+}
