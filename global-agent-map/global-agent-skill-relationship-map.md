@@ -340,6 +340,7 @@ executor and acceptance owner.
 ### Specialists and gates
 
 - `email-intelligence-engineer` -> `extractor`
+- `web-scraper` -> `extractor` (multi-tier web scraping via `D:\py\web_scraper_combo`)
 - compliance work -> `compliance-deep`
 - `personal-tool-evaluator` -> `general-light` for personal-global fit and adoption decisions
 - third-party personal-global trust -> `skill-gatekeeper` as mandatory support; pure third-party trust/security intake -> `skill-gatekeeper` primary

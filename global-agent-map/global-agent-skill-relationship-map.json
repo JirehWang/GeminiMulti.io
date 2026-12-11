@@ -258,7 +258,8 @@
       "compliance work"
     ],
     "extractor": [
-      "email-intelligence-engineer"
+      "email-intelligence-engineer",
+      "web-scraper"
     ],
     "skill-gatekeeper": [
       "skill intake",
