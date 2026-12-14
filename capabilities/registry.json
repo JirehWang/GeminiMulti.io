@@ -178,31 +178,20 @@
         "slides"
       ],
       "skills": [
-        "skills\\devotional-exegesis\\SKILL.md",
-        "skills\\biblical-theology-bridge\\SKILL.md",
-        "skills\\spiritual-formation-guide\\SKILL.md",
-        "skills\\devotional-question-architect\\SKILL.md",
-        "skills\\spiritual-slide-composer\\SKILL.md"
+        "capabilities\\bible-devotional\\SKILL.md"
       ],
       "docs": [
         "capabilities\\bible-devotional\\docs\\devotional-agent-blueprint.md",
         "capabilities\\bible-devotional\\docs\\routing-notes.md"
       ],
-      "assets": [
-        "agents\\devotional-orchestrator.toml"
-      ],
+      "assets": [],
       "dispatch": {
-        "mode": "delegate-router",
-        "primary_owner": "devotional-orchestrator",
+        "mode": "direct-skill",
+        "primary_owner": "bible-devotional",
         "support_agents": [],
         "entry_skills": [
-          "skills\\devotional-exegesis\\SKILL.md",
-          "skills\\biblical-theology-bridge\\SKILL.md",
-          "skills\\spiritual-formation-guide\\SKILL.md",
-          "skills\\devotional-question-architect\\SKILL.md",
-          "skills\\spiritual-slide-composer\\SKILL.md"
+          "capabilities\\bible-devotional\\SKILL.md"
         ],
-        "router_asset": "agents\\devotional-orchestrator.toml",
         "router_doc": "capabilities\\bible-devotional\\docs\\routing-notes.md",
         "execution_required": true,
         "runtime_overlay": {

@@ -17,6 +17,17 @@ UI UX Pro Max -> Design Strategy Brief -> optional Hallmark -> Open Design -> DE
 
 The user's goal, existing information architecture and design system, and accessibility needs constrain the visual direction. Use the [human-factors guidance](../ui-ux-pro-max/references/human-factors.md) for relevant interaction or content decisions; don't turn its principles into universal item counts or fixed layouts.
 
+## Optional Style & Polish Overlays (Load On Demand)
+
+Instead of loading multiple overlapping frontend design skills into every turn, read only the specific overlay needed for the task from `references/styles/`:
+
+- **Minimalist / Editorial**: [references/styles/minimalist-ui.md](references/styles/minimalist-ui.md)
+- **Industrial / Brutalist**: [references/styles/industrial-brutalist-ui.md](references/styles/industrial-brutalist-ui.md)
+- **High-End Agency Visual Polish**: [references/styles/high-end-visual-design.md](references/styles/high-end-visual-design.md)
+- **Google Stitch `DESIGN.md` System**: [references/styles/stitch-design-taste.md](references/styles/stitch-design-taste.md)
+- **Impeccable UI Critique / Hardening**: [references/styles/impeccable.md](references/styles/impeccable.md)
+- **Hallmark Anti-Slop (Opt-In Only)**: [references/styles/hallmark.md](references/styles/hallmark.md)
+
 ## Optional Hallmark Stage
 
 Invoke `hallmark` only when the user explicitly names Hallmark or requests one of its verbs:

@@ -3,6 +3,7 @@
 !.gitignore
 !README.md
 !GEMINI.md
+GEMINI.local.md
 !AGENTS.md
 !.agents/
 !.agents/**

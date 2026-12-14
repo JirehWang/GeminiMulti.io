@@ -33,24 +33,15 @@
 
 ---
 
-## 3. Specialized Agent Roles & Topology
-- **workflow-router**: Primary route classifier (`agents/workflow-router.toml`).
-- **supervisor-agent**: Plan-vs-actual review and quality governance (`agents/supervisor-agent.toml`).
-- **code-worker**: Code implementation, test-driven development (`agents/code-worker.toml`).
-- **architect-deep**: System architecture, subagent orchestration (`agents/architect-deep.toml`).
-- **debug-reviewer**: Systematic debugging, code review (`agents/debug-reviewer.toml`).
-- **frontend-visual**: UI/UX design, GSAP animations, Tailwind/Vanilla CSS (`agents/frontend-visual.toml`).
-- **creative-visual**: Visual assets, SVGs, floorplans, CAD designs (`agents/creative-visual.toml`).
-- **doc-ops**: Documents, Excel workbooks, PPT layout reasoning (`agents/doc-ops.toml`).
-- **prompt-planner**: Prompt engineering, structured plan creation (`agents/prompt-planner.toml`).
-- **compliance-deep**: Legal/regulatory comparison and compliance audits (`agents/compliance-deep.toml`).
-- **extractor**: Mail intelligence, PDF and text extraction (`agents/extractor.toml`).
-- **skill-gatekeeper**: Third-party tool/MCP security evaluation (`agents/skill-gatekeeper.toml`).
-- **security-auditor**: Security scans and audit validation (`agents/security-auditor.toml`).
-- **release-helper**: Git release management and branch finalization (`agents/release-helper.toml`).
-- **devotional-orchestrator**: Theology synthesis and study workflows (`agents/devotional-orchestrator.toml`).
-- **api-contract-guardian**: Cross-application API contract drift and codebase-graph architecture conformance (`agents/api-contract-guardian.toml`).
-- **general-light**: Quick answers and fast-track tasks (`agents/general-light.toml`).
+## 3. Specialized Agent Roles & Topology (8 Core Agents)
+- **code-worker**: Everyday coding, light edits, TDD, plan execution, worktrees, release wrap-up (`agents/code-worker.toml`).
+- **architect-deep**: System architecture, API contracts, multi-agent design, planning, prompt/skill authoring (`agents/architect-deep.toml`).
+- **debug-reviewer**: Systematic debugging, code review, plan-vs-actual oversight, independent verification (`agents/debug-reviewer.toml`).
+- **frontend-visual**: UI/UX polish, modern web guidance, GSAP, visual QA, creative/brand assets (`agents/frontend-visual.toml`).
+- **security-auditor**: Security audits, exploitability review, third-party skill/MCP trust screening (`agents/security-auditor.toml`).
+- **doc-ops**: Office documents, Excel workbooks, PPT layout reasoning, PDF reading (`agents/doc-ops.toml`).
+- **extractor**: Multi-tier web scraping (`web-scraper`), email/MIME extraction, PDF extraction (`agents/extractor.toml`).
+- **compliance-deep**: Regulatory lookup, customer-control comparison, compliance audits (`agents/compliance-deep.toml`).
 
 ---
 
@@ -67,3 +58,4 @@
 ## 5. Operational Guidelines
 - All file paths and tool invocations must resolve directly within `.` without external legacy dependencies.
 - All tasks adhere strictly to the 3-Tier Workflow and Unified Active Model policy.
+- Machine/company-specific operational rules (untracked by Git) live in `GEMINI.local.md` when present.
