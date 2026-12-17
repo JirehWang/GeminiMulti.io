@@ -13,6 +13,10 @@ Clarify or respect the user's UI intent before styling:
 - **Presentation / Demo UI（「簡報展示用」）**: Optimize for 10-second visual clarity and impact — bold visual hierarchy, clean uncluttered canvas, happy-path focus, omit extra state-debug toggles or heavy operational guardrails.
 - **Operational / Daily-Use UI（「部門日常實作使用」）**: Pair the user's preferred visual polish (e.g., bright elevated cards) with strict engineering rigor — aligned containers, clear primary vs. secondary button hierarchy, semantic alert colors, `tabular-nums`, native `<dialog>` (`showModal()` + scroll-chaining guard), and full **Empty / Loading / Error / Duplicate-submit** states.
 
+## Visual Craft Baseline (高級感底線)
+- **Redesign Guard**: Always inspect screenshots of an existing site before proposing or coding a visual redesign — never redesign blindly from text alone.
+- **Focal Craft**: Use intentional layout rhythm (e.g., editorial 50/50 splits or Bento Grid with featured cards), cohesive `image-generator` photography or crisp mini-visualizations/SVG watermarks, unified stroke SVG icons (avoid raw OS emojis as primary UI icons), serif-display + sans-UI pairing where fitting, and 1–2 restrained signature motions (`gsap` ScrollTrigger / marquee / hover lift).
+
 ## Core Principle
 
 Do not keep Open Design, Taste Skill, and UI UX Pro Max fully resident in context. Make them collaborate through compact handoffs:

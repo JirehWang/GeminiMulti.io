@@ -2,6 +2,12 @@
 
 Place a `DESIGN.md` at the root of any UI project so coding agents generate consistent interfaces without drifting into generic AI defaults.
 
+## Premium Visual Craft Baseline (高級感標準)
+- **Screenshot-First on Redesigns**: Never redesign an existing site from text/HTML alone — inspect actual screenshots first, preserve its signature atmosphere and layout rhythm, and refine concrete flaws instead of flattening it into a generic template.
+- **Visual Focal Points (No Plain-Box Wall)**: Give every page real visual anchors — either cohesive `image-generator` photography (e.g., 50/50 editorial splits) or Bento Grid hero cards with crisp mini-charts, subtle SVG line-art watermarks, frosted-glass pills, and category-colored 3px top accent hairlines.
+- **Refined Surface & Typography Pairing**: Pair expressive serif display headings with clean sans-serif UI copy (`tabular-nums` for data/IDs); prefer warm refined canvases + elevated rounded white cards with soft shadows over sterile flat boxes; use unified stroke SVG icons (never raw OS emojis as primary UI icons).
+- **1–2 Signature Motions Only**: Choose 1–2 intentional signature interactions (e.g., GSAP `ScrollTrigger` reveal, seamless CSS marquee, flippable card, subtle hover lift) and honor `prefers-reduced-motion`.
+
 ---
 
 ```markdown
