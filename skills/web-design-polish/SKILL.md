@@ -7,6 +7,12 @@ description: Default orchestrator for website UI work, including UI polishing, v
 
 A low-context orchestrator for website design polish. It coordinates UI UX Pro Max, Open Design, and Taste Skill through short intermediate artifacts instead of loading all three rule sets into context.
 
+## UI Intent Mode (Presentation vs. Operational)
+
+Clarify or respect the user's UI intent before styling:
+- **Presentation / Demo UI（「簡報展示用」）**: Optimize for 10-second visual clarity and impact — bold visual hierarchy, clean uncluttered canvas, happy-path focus, omit extra state-debug toggles or heavy operational guardrails.
+- **Operational / Daily-Use UI（「部門日常實作使用」）**: Pair the user's preferred visual polish (e.g., bright elevated cards) with strict engineering rigor — aligned containers, clear primary vs. secondary button hierarchy, semantic alert colors, `tabular-nums`, native `<dialog>` (`showModal()` + scroll-chaining guard), and full **Empty / Loading / Error / Duplicate-submit** states.
+
 ## Core Principle
 
 Do not keep Open Design, Taste Skill, and UI UX Pro Max fully resident in context. Make them collaborate through compact handoffs:
@@ -81,7 +87,7 @@ Taste Skill should work from `DESIGN.md`, not from all upstream rules. Apply con
 
 ## DESIGN.md Contract
 
-For broad polish or cross-file work, create/update:
+For any new UI project, broad polish, or cross-file frontend work, create/update `DESIGN.md` at the project root using [references/design-md-template.md](references/design-md-template.md) (adapted to the project's brand/tokens) before writing components:
 
 ```markdown
 # DESIGN.md

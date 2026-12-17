@@ -58,4 +58,7 @@
 ## 5. Operational Guidelines
 - All file paths and tool invocations must resolve directly within `.` without external legacy dependencies.
 - All tasks adhere strictly to the 3-Tier Workflow and Unified Active Model policy.
+- **UI Mode Split (展示型 vs. 操作型 UI)**：
+  - **簡報／提案展示用（Presentation / Demo UI）**：以 10 秒一眼看懂與視覺焦點為優先，畫面精簡、去除多餘狀態控制項與防呆細節，聚焦核心展示路徑。
+  - **部門日常實作使用（Operational / Daily-Use UI）**：以長期操作穩定度為優先，保留偏好的視覺質感（如明亮立體卡片）同時強制落實對齊線、主次按鈕分層、語意警示色、原生 `<dialog>`（`Esc` 關閉與焦點回歸）、`tabular-nums` 及完整 **Empty / Loading / Error / 防重複送出** 狀態。
 - Machine/company-specific operational rules (untracked by Git) live in `GEMINI.local.md` when present.

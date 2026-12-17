@@ -56,7 +56,7 @@
       "brandkit",
       "imagegen-frontend-web",
       "imagegen-frontend-mobile",
-      "diagram-design"
+      "archify"
     ],
     "security-auditor": [
       "security-scan-contract",
