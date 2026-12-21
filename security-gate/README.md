@@ -1,5 +1,13 @@
 ﻿# 全域開發與發布檢查
 
+## 新機初始化（下載並校驗 OSV-Scanner）
+
+在另一台電腦 clone 後，執行以下指令即可自動從 Google 官方 GitHub Releases 下載 `osv-scanner-2.8.0.exe` 並校驗 SHA-256：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File security-gate/bootstrap.ps1
+```
+
 ## 套件與威脅情報
 
 提交依賴變更後，從專案執行 `python -I "D:/Geminig Global/security-gate/gate.py" scan`。可在 init 前使用。scan 只評估依賴與已登記的公開漏洞，發布仍須執行 check。check 和既有 pre-push 發布條件會自動執行相同檢查。一般開發分支不會逐次連網。
