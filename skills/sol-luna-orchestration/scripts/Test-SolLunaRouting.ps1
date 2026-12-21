@@ -57,7 +57,7 @@ if (-not $SkipCapabilities) {
 $checks = @(
   @{ Path='skills\sol-luna-orchestration\SKILL.md'; Text='Use this overlay for explicit delegation or review' },
   @{ Path='skills\sol-luna-orchestration\SKILL.md'; Text='Carbon does not implement delegated work' },
-  @{ Path='skills\sol-luna-orchestration\SKILL.md'; Text='Use Hydrogen when scope and owner are bounded' },
+  @{ Path='skills\sol-luna-orchestration\SKILL.md'; Text='Use Helium when scope and owner are bounded' },
   @{ Path='skills\sol-luna-orchestration\SKILL.md'; Text='model_role: neon' },
   @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='owner: using-superpowers' },
   @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='direct_execution:' },
@@ -66,7 +66,7 @@ $checks = @(
   @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='model_effort_policy:' },
   @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='terra_execution:' },
   @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='terra_luna_batch_assist:' },
-  @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='hydrogen_qualified_acceptance:' },
+  @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='helium_qualified_acceptance:' },
   @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='mandatory_for_all_delegated_packets: true' },
   @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='exactly_one_owner_per_packet: true' },
   @{ Path='skills\using-superpowers\agent-routing-rules.yaml'; Text='inherit_global_is_not_dispatchable_until_resolved: true' },
@@ -97,7 +97,7 @@ $checks = @(
   @{ Path='skills\model-routing\SKILL.md'; Text='For a clear low-risk route with no explicit model request' },
   @{ Path='skills\using-superpowers\AGENT_ROUTER_PROMPT.md'; Text='execution_required: <true|false>' },
   @{ Path='skills\using-superpowers\AGENT_ROUTER_PROMPT.md'; Text='execution_lane: <control | direct | delegated>' },
-  @{ Path='skills\using-superpowers\AGENT_ROUTER_PROMPT.md'; Text='hydrogen' },
+  @{ Path='skills\using-superpowers\AGENT_ROUTER_PROMPT.md'; Text='helium' },
   @{ Path='skills\using-superpowers\AGENT_ROUTER_PROMPT.md'; Text='a message or handoff alone does not' },
   @{ Path='agents\workflow-router.toml'; Text='route `direct`' },
   @{ Path='agents\workflow-router.toml'; Text='route `delegated`' },
@@ -113,8 +113,8 @@ $checks = @(
   @{ Path='global-agent-map\global-agent-skill-relationship-map.md'; Text='the router chooses a direct or delegated boundary' },
   @{ Path='global-agent-map\global-agent-skill-relationship-map.json'; Text='"direct_execution"' },
   @{ Path='global-agent-map\global-agent-skill-relationship-map.json'; Text='"model_effort_policy"' },
-  @{ Path='global-agent-map\global-agent-skill-relationship-map.json'; Text='hydrogen' },
-  @{ Path='global-agent-map\global-agent-skill-relationship-map.md'; Text='use Hydrogen for bounded moderate-complexity work' }
+  @{ Path='global-agent-map\global-agent-skill-relationship-map.json'; Text='helium' },
+  @{ Path='global-agent-map\global-agent-skill-relationship-map.md'; Text='use Helium for bounded moderate-complexity work' }
 )
 foreach ($check in $checks) {
   Assert-Contains -RelativePath $check.Path -Text $check.Text
@@ -130,7 +130,7 @@ if (Test-Path -LiteralPath $taskPacketPath -PathType Leaf) {
     Write-Output 'SINGLE EXECUTION-RUNTIME LIST CHECK PASSED'
   }
   foreach ($estimateField in @('alternative_baseline:', 'terra_preparation:', 'luna_execution:', 'independent_acceptance:', 'expected_retries_or_rework:', 'dispatch_overhead:', 'expected_total:', 'material_benefit:', 'evidence_reference:')) {
-    if (-not $taskPacketText.Contains($estimateField)) { Add-Failure "Hydrogen full-lifecycle packet estimate missing '$estimateField'" }
+    if (-not $taskPacketText.Contains($estimateField)) { Add-Failure "Helium full-lifecycle packet estimate missing '$estimateField'" }
   }
 }
 
@@ -220,7 +220,7 @@ $supervisorSkillPaths = @(
 )
 $supervisorPhrases = @(
   'advisory QA/governance support only',
-  'Flag Hydrogen acceptance without a recorded qualification status',
+  'Flag Helium acceptance without a recorded qualification status',
   'contract-invalid',
   'Allowed output is limited to facts, variance, and recommendation',
   'Do not output a final `pass` or `fail`'
@@ -329,16 +329,16 @@ if ($scenarios.Count -ge 26) {
   Write-Output "POLICY ROUTE SCENARIOS PASSED: count=$($scenarios.Count)"
 }
 
-# Carbon control and Hydrogen/Hydrogen/Neon execution partition. Synthetic cases verify routing
-# boundaries only; they do not qualify Hydrogen's model quality for acceptance.
+# Carbon control and Helium/Helium/Neon execution partition. Synthetic cases verify routing
+# boundaries only; they do not qualify Helium's model quality for acceptance.
 $responsibilityPolicyTokens = @(
   'terra_execution:',
-  'runtime_model_role: hydrogen',
+  'runtime_model_role: helium',
   'terra_luna_batch_assist:',
   'terra_targeted_retry:',
   'terra_middle_when_all:',
   'luna_and_terra_not_fit',
-  'hydrogen_qualified_acceptance:',
+  'helium_qualified_acceptance:',
   'evaluate_across_entire_batch_lifecycle: true',
   'dispatch_luna_only_when_packet_estimate_is_complete_and_material: true',
   'acceptance_runtime_must_be_distinct_from_every_execution_runtime: true',
@@ -361,7 +361,7 @@ $responsibilityPolicyTokens = @(
   'cross_component_failure_or_recovery_analysis',
   'bounded_multi_component_or_agentic_engineering',
   'task_scope_and_acceptance_contract_resolved',
-  'use_terra_owner_when_eligibility_all_pass: hydrogen_qualified_reviewer',
+  'use_terra_owner_when_eligibility_all_pass: helium_qualified_reviewer',
   'if_no_distinct_qualified_reviewer_available: block_dispatch_and_escalate_to_astra',
   'qualified_reviewer_assignment_must_be_named_scoped_and_available: true',
   'automatic_sol_execution_requires_luna_and_terra_not_fit',
@@ -391,7 +391,7 @@ $workerOrderOffsets = @($workerOrder | ForEach-Object {
 if (($workerOrderOffsets -contains -1) -or
     ($workerOrderOffsets | Sort-Object -Unique).Count -ne $workerOrderOffsets.Count -or
     (($workerOrderOffsets | Sort-Object) -join ',') -ne ($workerOrderOffsets -join ',')) {
-  Add-Failure 'worker selection order does not keep Hydrogen before Hydrogen middle tier and Neon last'
+  Add-Failure 'worker selection order does not keep Helium before Helium middle tier and Neon last'
 } else {
   Write-Output 'WORKER SELECTION ORDER CHECK PASSED'
 }
@@ -404,7 +404,7 @@ function Resolve-WorkerResponsibility {
   if ($Scenario.LunaRetry) { return 'terra_targeted_retry' }
   if ($Scenario.LunaEligible) {
     if ($Scenario.BatchPrep) { return 'terra_batch_assist_then_luna' }
-    return 'hydrogen' 
+    return 'helium' 
   }
   if ($Scenario.ModerateComplexity -and $Scenario.TerraFit -and $Scenario.TaskContractResolved -and -not $Scenario.HighRisk) { return 'terra_middle' }
   if ($Scenario.HighComplexity -and $Scenario.TechnicalWork -and $Scenario.ComplexitySignal -and $Scenario.TaskContractResolved -and $Scenario.SolFit -and $Scenario.LunaAndTerraNotFit -and -not $Scenario.SolAccepts) { return 'sol_complex' }
@@ -423,9 +423,9 @@ function Resolve-AcceptanceResponsibility {
 
   if (-not $Scenario.Delegated) { return 'current_model' }
   if ($Scenario.RoHS) { return 'acceptance_process' }
-  $terraParticipatedInExecution = $Scenario.ExecutorModel -eq 'hydrogen' -or
-    @($Scenario.SupportingRuntimeModels) -contains 'hydrogen' -or
-    @($Scenario.ExecutionRuntimeModels) -contains 'hydrogen'
+  $terraParticipatedInExecution = $Scenario.ExecutorModel -eq 'helium' -or
+    @($Scenario.SupportingRuntimeModels) -contains 'helium' -or
+    @($Scenario.ExecutionRuntimeModels) -contains 'helium'
   $solParticipatedInExecution = $Scenario.ExecutorModel -eq 'neon' -or
     @($Scenario.SupportingRuntimeModels) -contains 'neon' -or
     @($Scenario.ExecutionRuntimeModels) -contains 'neon'
@@ -436,7 +436,7 @@ function Resolve-AcceptanceResponsibility {
   if ($Scenario.HighRisk) { return 'acceptance_process' }
   if ($Scenario.TerraQualified -and $Scenario.Tier -in @('basic', 'standard') -and
       -not $terraParticipatedInExecution) {
-    return 'hydrogen_qualified_reviewer'
+    return 'helium_qualified_reviewer'
   }
   if ($solParticipatedInExecution) {
     if ($Scenario.DistinctQualifiedReviewerAvailable -eq $false) { return 'blocked_dispatch' }
@@ -446,17 +446,17 @@ function Resolve-AcceptanceResponsibility {
 }
 
 $responsibilityCases = @(
-  @{ Id='high-volume Hydrogen batch with reusable preparation'; Input=@{LunaEligible=$true;BatchPrep=$true}; Expected='terra_batch_assist_then_luna' },
-  @{ Id='eligible repeatable work remains Hydrogen'; Input=@{LunaEligible=$true}; Expected='hydrogen' },
-  @{ Id='failed Hydrogen packet gets a bounded Hydrogen retry'; Input=@{LunaRetry=$true}; Expected='terra_targeted_retry' },
-  @{ Id='bounded moderate technical design stays with Hydrogen when Hydrogen fits'; Input=@{ModerateComplexity=$true;TechnicalWork=$true;TaskContractResolved=$true;TerraFit=$true;SolFit=$true}; Expected='terra_middle' },
-  @{ Id='high-risk work does not use Hydrogen middle tier'; Input=@{ModerateComplexity=$true;TerraFit=$true;HighRisk=$true}; Expected='selected_semantic_executor' },
-  @{ Id='high-complexity engineering goes to Neon when Hydrogen and Hydrogen are not fit'; Input=@{HighComplexity=$true;TechnicalWork=$true;ComplexitySignal=$true;TaskContractResolved=$true;LunaAndTerraNotFit=$true;SolFit=$true;SolAccepts=$false}; Expected='sol_complex' },
+  @{ Id='high-volume Helium batch with reusable preparation'; Input=@{LunaEligible=$true;BatchPrep=$true}; Expected='terra_batch_assist_then_luna' },
+  @{ Id='eligible repeatable work remains Helium'; Input=@{LunaEligible=$true}; Expected='helium' },
+  @{ Id='failed Helium packet gets a bounded Helium retry'; Input=@{LunaRetry=$true}; Expected='terra_targeted_retry' },
+  @{ Id='bounded moderate technical design stays with Helium when Helium fits'; Input=@{ModerateComplexity=$true;TechnicalWork=$true;TaskContractResolved=$true;TerraFit=$true;SolFit=$true}; Expected='terra_middle' },
+  @{ Id='high-risk work does not use Helium middle tier'; Input=@{ModerateComplexity=$true;TerraFit=$true;HighRisk=$true}; Expected='selected_semantic_executor' },
+  @{ Id='high-complexity engineering goes to Neon when Helium and Helium are not fit'; Input=@{HighComplexity=$true;TechnicalWork=$true;ComplexitySignal=$true;TaskContractResolved=$true;LunaAndTerraNotFit=$true;SolFit=$true;SolAccepts=$false}; Expected='sol_complex' },
   @{ Id='high-complexity architecture plan with a named signal is Neon technical work'; Input=@{HighComplexity=$true;TechnicalWork=$true;TechnicalDesign=$true;ComplexitySignal=$true;TaskContractResolved=$true;LunaAndTerraNotFit=$true;SolFit=$true;SolAccepts=$false}; Expected='sol_complex' },
   @{ Id='high-complexity label without a named signal does not select Neon'; Input=@{HighComplexity=$true;TechnicalWork=$true;TaskContractResolved=$true;LunaAndTerraNotFit=$true;SolFit=$true;SolAccepts=$false}; Expected='selected_semantic_executor' },
   @{ Id='Neon cannot execute a packet it must accept'; Input=@{HighComplexity=$true;SolFit=$true;SolAccepts=$true}; Expected='selected_semantic_executor' },
-  @{ Id='strong RoHS contract stays Hydrogen low-only'; Input=@{RoHS=$true;ModerateComplexity=$true;TerraFit=$true}; Expected='luna_low_only' },
-  @{ Id='explicit Hydrogen runtime request is preserved'; Input=@{ExplicitRuntime='hydrogen';LunaEligible=$true}; Expected='hydrogen' },
+  @{ Id='strong RoHS contract stays Helium low-only'; Input=@{RoHS=$true;ModerateComplexity=$true;TerraFit=$true}; Expected='luna_low_only' },
+  @{ Id='explicit Helium runtime request is preserved'; Input=@{ExplicitRuntime='helium';LunaEligible=$true}; Expected='helium' },
   @{ Id='explicit Neon runtime request is a separate domain-gated branch'; Input=@{ExplicitRuntime='neon';HighComplexity=$false}; Expected='neon' }
 )
 foreach ($case in $responsibilityCases) {
@@ -468,7 +468,7 @@ if ($responsibilityCases.Count -ge 11) {
 }
 
 $semanticFallbackCases = @(
-  @{ Id='semantic profile with resolved eligible Hydrogen runtime'; Input=@{ConcreteRuntime='hydrogen';RuntimeEligible=$true}; Expected='selected_semantic_executor' },
+  @{ Id='semantic profile with resolved eligible Helium runtime'; Input=@{ConcreteRuntime='helium';RuntimeEligible=$true}; Expected='selected_semantic_executor' },
   @{ Id='semantic profile without resolved runtime blocks'; Input=@{RuntimeEligible=$false}; Expected='contract_invalid_blocked' }
 )
 foreach ($case in $semanticFallbackCases) {
@@ -481,18 +481,18 @@ if ($semanticFallbackCases.Count -eq 2) {
 
 $acceptanceCases = @(
   @{ Id='direct work stays with current model'; Input=@{Delegated=$false;ExecutorModel='current_model'}; Expected='current_model' },
-  @{ Id='Hydrogen qualification pending keeps Neon acceptance'; Input=@{Delegated=$true;TerraQualified=$false;Tier='standard';ExecutorModel='hydrogen'}; Expected='acceptance_process' },
-  @{ Id='qualified Hydrogen may accept standard Hydrogen work'; Input=@{Delegated=$true;TerraQualified=$true;Tier='standard';ExecutorModel='hydrogen'}; Expected='hydrogen_qualified_reviewer' },
-  @{ Id='qualified Hydrogen cannot accept high-risk work'; Input=@{Delegated=$true;TerraQualified=$true;Tier='high_risk';HighRisk=$true;ExecutorModel='hydrogen'}; Expected='acceptance_process' },
-  @{ Id='Hydrogen cannot accept its own packet'; Input=@{Delegated=$true;TerraQualified=$true;Tier='standard';ExecutorModel='hydrogen'}; Expected='acceptance_process' },
-  @{ Id='Hydrogen batch-prep support cannot accept Hydrogen output'; Input=@{Delegated=$true;TerraQualified=$true;Tier='standard';ExecutorModel='hydrogen';SupportingRuntimeModels=@('hydrogen')}; Expected='acceptance_process' },
-  @{ Id='acceptance runtime list is the single primary-plus-supporting source'; Input=@{Delegated=$true;TerraQualified=$true;Tier='standard';ExecutorModel='hydrogen';ExecutionRuntimeModels=@('hydrogen','hydrogen')}; Expected='acceptance_process' },
+  @{ Id='Helium qualification pending keeps Neon acceptance'; Input=@{Delegated=$true;TerraQualified=$false;Tier='standard';ExecutorModel='helium'}; Expected='acceptance_process' },
+  @{ Id='qualified Helium may accept standard Helium work'; Input=@{Delegated=$true;TerraQualified=$true;Tier='standard';ExecutorModel='helium'}; Expected='helium_qualified_reviewer' },
+  @{ Id='qualified Helium cannot accept high-risk work'; Input=@{Delegated=$true;TerraQualified=$true;Tier='high_risk';HighRisk=$true;ExecutorModel='helium'}; Expected='acceptance_process' },
+  @{ Id='Helium cannot accept its own packet'; Input=@{Delegated=$true;TerraQualified=$true;Tier='standard';ExecutorModel='helium'}; Expected='acceptance_process' },
+  @{ Id='Helium batch-prep support cannot accept Helium output'; Input=@{Delegated=$true;TerraQualified=$true;Tier='standard';ExecutorModel='helium';SupportingRuntimeModels=@('helium')}; Expected='acceptance_process' },
+  @{ Id='acceptance runtime list is the single primary-plus-supporting source'; Input=@{Delegated=$true;TerraQualified=$true;Tier='standard';ExecutorModel='helium';ExecutionRuntimeModels=@('helium','helium')}; Expected='acceptance_process' },
   @{ Id='Neon executor requires a distinct reviewer'; Input=@{Delegated=$true;TerraQualified=$false;Tier='multi_stage';ExecutorModel='neon'}; Expected='qualified_domain_reviewer' },
   @{ Id='explicit Neon runtime cannot self-accept'; Input=@{Delegated=$true;TerraQualified=$false;Tier='standard';ExecutorModel='neon';DistinctQualifiedReviewerAvailable=$true}; Expected='qualified_domain_reviewer' },
   @{ Id='Neon executor blocks when no distinct qualified reviewer is available'; Input=@{Delegated=$true;TerraQualified=$false;Tier='multi_stage';ExecutorModel='neon';DistinctQualifiedReviewerAvailable=$false}; Expected='blocked_dispatch' },
-  @{ Id='Neon supporting runtime also requires separate acceptance'; Input=@{Delegated=$true;TerraQualified=$false;Tier='standard';ExecutorModel='hydrogen';ExecutionRuntimeModels=@('hydrogen','neon');DistinctQualifiedReviewerAvailable=$true}; Expected='qualified_domain_reviewer' },
+  @{ Id='Neon supporting runtime also requires separate acceptance'; Input=@{Delegated=$true;TerraQualified=$false;Tier='standard';ExecutorModel='helium';ExecutionRuntimeModels=@('helium','neon');DistinctQualifiedReviewerAvailable=$true}; Expected='qualified_domain_reviewer' },
   @{ Id='high-risk Neon executor cannot self-accept'; Input=@{Delegated=$true;TerraQualified=$true;Tier='high_risk';HighRisk=$true;ExecutorModel='neon'}; Expected='qualified_domain_reviewer' },
-  @{ Id='RoHS contract retains its required acceptance'; Input=@{Delegated=$true;RoHS=$true;TerraQualified=$true;Tier='standard';ExecutorModel='hydrogen'}; Expected='acceptance_process' }
+  @{ Id='RoHS contract retains its required acceptance'; Input=@{Delegated=$true;RoHS=$true;TerraQualified=$true;Tier='standard';ExecutorModel='helium'}; Expected='acceptance_process' }
 )
 foreach ($case in $acceptanceCases) {
   $actual = Resolve-AcceptanceResponsibility -Scenario $case.Input
@@ -533,8 +533,8 @@ if ($evidenceCases.Count -ge 6) {
 
 function Select-Effort {
   param([string]$Role, [string]$Requested, [string]$RequestedModel)
-  $defaults = @{ Carbon='medium'; Hydrogen='medium'; Hydrogen='medium'; terra_acceptance='high'; acceptance_process='high' }
-  $models = @{ Carbon='carbon'; Hydrogen='hydrogen'; Hydrogen='hydrogen'; terra_acceptance='hydrogen'; acceptance_process='neon' }
+  $defaults = @{ Carbon='medium'; Helium='medium'; Helium='medium'; terra_acceptance='high'; acceptance_process='high' }
+  $models = @{ Carbon='carbon'; Helium='helium'; Helium='helium'; terra_acceptance='helium'; acceptance_process='neon' }
   $supported = @('low', 'medium', 'high', 'max')
   if ($RequestedModel -and $RequestedModel -ne $models[$Role]) {
     return [pscustomobject]@{ Outcome='reject'; RequestedModel=$RequestedModel; RequestedEffort=$Requested }
@@ -548,24 +548,24 @@ function Select-Effort {
 $effortCases = @(
   @{ Role='Carbon'; Requested='low'; Expected='low' }, @{ Role='Carbon'; Requested='medium'; Expected='medium' },
   @{ Role='Carbon'; Requested='high'; Expected='high' }, @{ Role='Carbon'; Requested='max'; Expected='max' },
-  @{ Role='Hydrogen'; Requested='low'; Expected='low' }, @{ Role='Hydrogen'; Requested='medium'; Expected='medium' },
-  @{ Role='Hydrogen'; Requested='high'; Expected='high' }, @{ Role='Hydrogen'; Requested='max'; Expected='max' },
+  @{ Role='Helium'; Requested='low'; Expected='low' }, @{ Role='Helium'; Requested='medium'; Expected='medium' },
+  @{ Role='Helium'; Requested='high'; Expected='high' }, @{ Role='Helium'; Requested='max'; Expected='max' },
   @{ Role='acceptance_process'; Requested='low'; Expected='low' }, @{ Role='acceptance_process'; Requested='medium'; Expected='medium' },
   @{ Role='acceptance_process'; Requested='high'; Expected='high' }, @{ Role='acceptance_process'; Requested='max'; Expected='max' },
-  @{ Role='Carbon'; Requested='extreme'; Expected='reject' }, @{ Role='Hydrogen'; Requested='extreme'; Expected='reject' },
+  @{ Role='Carbon'; Requested='extreme'; Expected='reject' }, @{ Role='Helium'; Requested='extreme'; Expected='reject' },
   @{ Role='acceptance_process'; Requested='extreme'; Expected='reject' },
   @{ Role='Carbon'; Requested='medium'; RequestedModel='unsupported-model'; Expected='reject' },
-  @{ Role='Hydrogen'; Requested='medium'; RequestedModel='unsupported-model'; Expected='reject' },
+  @{ Role='Helium'; Requested='medium'; RequestedModel='unsupported-model'; Expected='reject' },
   @{ Role='acceptance_process'; Requested='medium'; RequestedModel='unsupported-model'; Expected='reject' }
   ,@{ Role='Carbon'; Requested='low'; RequestedModel='carbon'; Expected='low' }
-  ,@{ Role='Hydrogen'; Requested='high'; RequestedModel='hydrogen'; Expected='high' }
+  ,@{ Role='Helium'; Requested='high'; RequestedModel='helium'; Expected='high' }
   ,@{ Role='acceptance_process'; Requested='max'; RequestedModel='neon'; Expected='max' }
-  ,@{ Role='Hydrogen'; Requested='medium'; RequestedModel='hydrogen'; Expected='medium' }
-  ,@{ Role='terra_acceptance'; Requested='high'; RequestedModel='hydrogen'; Expected='high' }
+  ,@{ Role='Helium'; Requested='medium'; RequestedModel='helium'; Expected='medium' }
+  ,@{ Role='terra_acceptance'; Requested='high'; RequestedModel='helium'; Expected='high' }
   ,@{ Role='Carbon'; Requested=$null; Expected='medium' }
-  ,@{ Role='Hydrogen'; Requested=$null; Expected='medium' }
+  ,@{ Role='Helium'; Requested=$null; Expected='medium' }
   ,@{ Role='acceptance_process'; Requested=$null; Expected='high' }
-  ,@{ Role='Hydrogen'; Requested=$null; Expected='medium' }
+  ,@{ Role='Helium'; Requested=$null; Expected='medium' }
   ,@{ Role='terra_acceptance'; Requested=$null; Expected='high' }
 )
 foreach ($case in $effortCases) {
@@ -578,7 +578,7 @@ if ($effortCases.Count -ge 18) { Write-Output "EFFORT POLICY SCENARIOS PASSED: c
 
 $lunaEligibilityTokens = @('bounded_scope', 'explicit_output', 'low_ambiguity', 'repeatable_or_batch_like', 'material_aggregate_workload_benefit')
 if (($lunaEligibilityTokens | Where-Object { -not $routingRulesText.Contains($_) }).Count) {
-  Add-Failure 'Hydrogen eligibility guard is incomplete'
+  Add-Failure 'Helium eligibility guard is incomplete'
 } else {
   Write-Output 'LUNA ELIGIBILITY GUARD CHECK PASSED'
 }

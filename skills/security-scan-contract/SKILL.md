@@ -9,6 +9,9 @@ Use this contract with `security-auditor`. Treat Codex Security as an optional e
 
 ## 1. Define scope first
 
+For committed dependency changes and releases follow `D:/Geminig Global/security-gate/README.md`.
+Use `python -I "D:/Geminig Global/security-gate/gate.py" scan` on the committed revision, inspect package counts and unresolved manifests, and record OSV advisory IDs, CVEs, KEV evidence, and EPSS date. Check missing or unsupported dependencies separately. The release command `python -I "D:/Geminig Global/security-gate/gate.py" check` repeats the assessment and enforces ASVS 5.0.0 + CVSS 4.0 gating.
+
 Record the repository/worktree root, authorized target, revision or paths, scan mode, output directory, and cost/time budget. Default to the smallest useful scope:
 
 - `--working-tree --base HEAD` for local changes

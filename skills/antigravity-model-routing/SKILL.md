@@ -41,13 +41,13 @@ Workflows are differentiated solely by **Task Tier** (Development & Verification
 | :--- | :--- | :--- | :--- | :--- |
 | **Astra** | **Carbon** | 簡單意圖分類、狀態回報、輕量問答 | 一般任務路由、契約與邊界制定 | 複雜跨模組治理、多方契約評估 |
 | **Sol** | **Neon** | 純格式／完整性檢查（不得用於實質驗收） | 高複雜度技術分析與設計起草、窄範圍低風險驗收 | **預設獨立驗收**、深度系統架構設計、疑難除錯與安全／合規審查 |
-| **Terra / Luna** | **Hydrogen** | 機械式修改、明確格式輸出、批次抽取（含 RoHS） | 一般功能實作、單模組修 Bug、前置資料準備 | 跨檔案實作、修複雜測試、失敗後的針對性重試 |
+| **Terra / Luna** | **Helium** | 機械式修改、明確格式輸出、批次抽取（含 RoHS） | 一般功能實作、單模組修 Bug、前置資料準備 | 跨檔案實作、修複雜測試、失敗後的針對性重試 |
 
 ---
 
 ## 4. `agy` CLI 精準派發規範 (CLI Sub-Task Dispatch)
 
-當任務需要精準切換模型（Carbon / Neon / Hydrogen）與推理深度（`low / medium / high / xhigh`）時，透過本機 `agy` CLI（已驗證 v1.5.16）以獨立非互動式子行程派發：
+當任務需要精準切換模型（Carbon / Neon / Helium）與推理深度（`low / medium / high / xhigh`）時，透過本機 `agy` CLI（已驗證 v1.5.16）以獨立非互動式子行程派發：
 
 ```python
 subprocess.run(
@@ -59,6 +59,6 @@ subprocess.run(
 1. **已驗證的 CLI Model Slugs**（由 `cmd /c "agy models < NUL"` 取得）：
    * **Carbon**：`gemini-4-carbon-low`、`gemini-4-carbon-medium`、`gemini-4-carbon-high`
    * **Neon**：`gemini-4-neon-low`、`gemini-4-neon-medium`、`gemini-4-neon-high`、`gemini-4-neon-xhigh`
-   * **Hydrogen**：`gemini-4-hydrogen-low`、`gemini-4-hydrogen-medium`、`gemini-4-hydrogen-high`、`gemini-4-hydrogen-xhigh`
+   * **Helium**：`gemini-helium-low`、`gemini-helium-medium`、`gemini-helium-high`、`gemini-helium-xhigh`
 2. **Windows 無介面執行規範**：在 Windows 終端機非互動式呼叫 `agy` 時，務必加上 `< NUL` 關閉標準輸入以避免等待輸入而卡住；若需讓子任務直接讀取工作區檔案，需在 `~/.gemini\antigravity-cli\settings.json` 設定 `trustedWorkspaces` / `permissions.allow`（或依任務授權使用 `--dangerously-skip-permissions`）。
 3. **安全降級原則**：若 `agy` CLI 執行失敗或權限受阻，自動降級為原生 `invoke_subagent`（`inherit`）執行，並在回覆中明確標註原訂的目標模型與建議 `effort` 檔位。

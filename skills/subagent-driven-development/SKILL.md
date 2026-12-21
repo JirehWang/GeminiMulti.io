@@ -68,7 +68,7 @@ Decomposition guard:
 5. Keep prompts self-contained and narrow.
 6. Review returned work and run final verification yourself.
 
-## Carbon–Hydrogen workflow with independent acceptance
+## Carbon–Helium workflow with independent acceptance
 
 SDD is used only after the global policy selects delegated decomposition. It is
 decomposition/child-dispatch control only; it is never a production runtime and does not own final acceptance.

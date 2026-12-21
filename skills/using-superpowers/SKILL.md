@@ -44,16 +44,16 @@ execution local, with safeguards preserved and any unavailable review disclosed.
 
 Use `sol-luna-orchestration` when delegation, review, a model, risk, ambiguity, boundary, or domain rules require it. Carbon owns route, packet/gates, outcome standards, and dispatch; it
 does not author delegated technical design or plans. Neon may produce eligible high-complexity
-architecture, analysis, synthesis, decomposition, or engineering after Hydrogen/Hydrogen do not fit and a policy signal is named.
+architecture, analysis, synthesis, decomposition, or engineering after Helium/Helium do not fit and a policy signal is named.
 Each packet has one independent acceptance owner; `acceptance_process` defaults to Neon
-when Neon did not execute. Qualified Hydrogen may replace it only for eligible basic/standard work
-after blind qualification and if Hydrogen did not execute or assist.
+when Neon did not execute. Qualified Helium may replace it only for eligible basic/standard work
+after blind qualification and if Helium did not execute or assist.
 
-Use Hydrogen for eligible repeatable volume only when full-lifecycle benefit is material after
+Use Helium for eligible repeatable volume only when full-lifecycle benefit is material after
 preparation, execution, required acceptance, expected retries/rework, and dispatch overhead.
-Hydrogen handles bounded moderate work or a named Hydrogen retry; reusable batch prep needs a
+Helium handles bounded moderate work or a named Helium retry; reusable batch prep needs a
 supporting full-lifecycle estimate. Automatic Neon handles eligible high-complexity technical
-reasoning, design, synthesis, or engineering after Hydrogen and Hydrogen do not fit. An explicit
+reasoning, design, synthesis, or engineering after Helium and Helium do not fit. An explicit
 model request is a separate domain-gated branch. Otherwise preserve the semantic
 role and resolve it to a concrete eligible worker model before dispatch; if unresolved,
 mark `contract-invalid` and escalate. If Neon executed and no distinct qualified reviewer
@@ -82,7 +82,7 @@ preserve notices, and review third-party extensions. Use Antigravity only when r
 
 Capability matches add overlays without replacing the global skill pool. Stronger domain
 contracts override global defaults; preserve runtime and acceptance limits, including the
-known RoHS Hydrogen-low-only, no-alternate, and independent acceptance requirements.
+known RoHS Helium-low-only, no-alternate, and independent acceptance requirements.
 
 Route personal-global tool, skill, plugin, agent, MCP, SDK, or connector adoption to
 `personal-tool-evaluator`; add `skill-gatekeeper` for third-party proposals. A `YES` only

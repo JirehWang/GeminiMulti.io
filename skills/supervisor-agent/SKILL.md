@@ -74,10 +74,10 @@ Review phases:
 - post-execution plan-vs-actual and variance review
 
 Check runtime choices against the inherited dispatch contract and the canonical route:
-Hydrogen must meet its aggregate-workload guard; Hydrogen execution must meet its batch-prep,
+Helium must meet its aggregate-workload guard; Helium execution must meet its batch-prep,
 moderate-complexity, or named-retry guard; Neon execution must meet the high-complexity
-fallback guard. Flag Hydrogen acceptance without a recorded qualification status, outside its
-basic/standard scope, or by the Hydrogen executor itself. The supervisor reports variance but
+fallback guard. Flag Helium acceptance without a recorded qualification status, outside its
+basic/standard scope, or by the Helium executor itself. The supervisor reports variance but
 never changes the assigned runtime or acceptance owner.
 
 Allowed output is limited to facts, variance, and recommendation. `recommendation` may be `accept`, `review`, `retry`, or `escalate`; it is advisory only. Do not output a final `pass` or `fail`.

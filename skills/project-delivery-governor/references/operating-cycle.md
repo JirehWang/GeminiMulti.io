@@ -16,7 +16,7 @@ Use this reference when running the governor as the top-level project delivery o
    - normalize new risk with the global normalizer; escalation is allowed, but local downgrade is not
    - Carbon/global routing resolves the worker runtime and acceptance owner; the governor verifies and carries those assignments forward without replacing them
    - build the child packet without replacing the inherited contract
-   - dispatch only through Carbon's packet after checking Hydrogen, Hydrogen, and Neon eligibility in the global policy
+   - dispatch only through Carbon's packet after checking Helium, Helium, and Neon eligibility in the global policy
 7. route or execute the child task under Carbon's handed-off contract; the governor does not select or replace its runtime
 8. send the child result through the already assigned acceptance owner's review path; the governor does not select or replace that owner
 9. apply the state gate; a `RETRY` or `ROLLBACK` outcome never promotes task or milestone state

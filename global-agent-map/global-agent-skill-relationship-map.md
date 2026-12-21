@@ -5,7 +5,7 @@ This map summarizes the streamlined 8-agent topology and 3-tier Antigravity work
 ## Routing & Model Policy
 
 - **Default**: Keep the active IDE model (`inherit`) for Fast-Track and Standard tasks ([antigravity-model-routing/SKILL.md](../skills/antigravity-model-routing/SKILL.md)).
-- **Escalation**: Use `agy --model <slug>` only for Governed independent acceptance (`gemini-4-neon-high`), high-complexity architecture/security, repeatable batch extraction (`gemini-4-hydrogen-medium`), or explicit user requests.
+- **Escalation**: Use `agy --model <slug>` only for Governed independent acceptance (`gemini-4-neon-high`), high-complexity architecture/security, repeatable batch extraction (`gemini-helium-medium`), or explicit user requests.
 - **Optional Multi-Model Overlay**: [sol-luna-orchestration/SKILL.md](../skills/sol-luna-orchestration/SKILL.md) (Governed tier only).
 - **Rules Source**: [agent-routing-rules.yaml](../skills/using-superpowers/agent-routing-rules.yaml).
 

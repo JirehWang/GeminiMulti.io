@@ -25,6 +25,10 @@ capabilities/mail-requirements/**
 !rules/**
 !skills/
 !skills/**
+!security-gate/
+!security-gate/**
+security-gate/cache-v1/
+security-gate/vendor/*.exe
 
 # Exclude runtime/scratch/backup artifacts inside allowlisted folders
 **/__pycache__/

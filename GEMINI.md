@@ -14,10 +14,10 @@
 - **Antigravity 模型對標 (Model Role Mapping)**：
   - **Carbon**（對標 `Astra`）：總控編排、意圖分類、邊界設定與契約治理。
   - **Neon**（對標 `Sol`）：高複雜度系統設計、深層推理與獨立驗收（不自審）。
-  - **Hydrogen**（對標 `Terra / Luna`）：日常實作、中等複雜度開發、Targeted 重試與高效率／批次任務。
+  - **Helium**（對標 `Terra / Luna`）：日常實作、中等複雜度開發、Targeted 重試與高效率／批次任務。
 - **執行期模型原則 (Runtime Active Model & CLI Dispatch)**：
   - 一般對話預設沿用使用者在 IDE 當前選定的模型（`inherit`）。
-  - 需要精準指定模型角色與推理深度（`Carbon / Neon / Hydrogen` × `low / medium / high`）時，依 [antigravity-model-routing/SKILL.md](skills/antigravity-model-routing/SKILL.md) 透過 `agy --print --model <slug> --effort <low|medium|high>` 派發獨立子任務；若 `agy` 尚未登入授權則安全降級為原生 `invoke_subagent` 並標註建議檔位。
+  - 需要精準指定模型角色與推理深度（`Carbon / Neon / Helium` × `low / medium / high`）時，依 [antigravity-model-routing/SKILL.md](skills/antigravity-model-routing/SKILL.md) 透過 `agy --print --model <slug> --effort <low|medium|high>` 派發獨立子任務；若 `agy` 尚未登入授權則安全降級為原生 `invoke_subagent` 並標註建議檔位。
 - **證據驅動驗收 (Evidence-based Verification)**：
   - 任務完工聲明必須伴隨具體客觀證據（單元測試通過、編譯輸出、Diff 比對、Visual QA 截圖等），杜絕無證據的自審完成。
 
@@ -61,4 +61,7 @@
 - **UI Mode Split (展示型 vs. 操作型 UI)**：
   - **簡報／提案展示用（Presentation / Demo UI）**：以 10 秒一眼看懂與視覺焦點為優先，畫面精簡、去除多餘狀態控制項與防呆細節，聚焦核心展示路徑。
   - **部門日常實作使用（Operational / Daily-Use UI）**：以長期操作穩定度為優先，保留偏好的視覺質感（如明亮立體卡片）同時強制落實對齊線、主次按鈕分層、語意警示色、原生 `<dialog>`（`Esc` 關閉與焦點回歸）、`tabular-nums` 及完整 **Empty / Loading / Error / 防重複送出** 狀態。
+- **Security & Release Gate (資安掃描與發布閘門)**：
+  - 軟體依賴變更提交後，執行 `python -I "D:/Geminig Global/security-gate/gate.py" scan`（OSV 2.8.0 + CISA KEV + FIRST EPSS），檢視漏洞與缺漏覆蓋並優先處理 KEV / EPSS。
+  - 任何正式發布、部署或公開釋出前，依 [security-gate/README.md](security-gate/README.md) 與 [security-scan-contract/SKILL.md](skills/security-scan-contract/SKILL.md) 執行 `python -I "D:/Geminig Global/security-gate/gate.py" check`（ASVS 5.0.0 + CVSS 4.0 + 高風險獨立審查），任何失敗、缺證據或未驗證控制一律阻擋放行。
 - Machine/company-specific operational rules (untracked by Git) live in `GEMINI.local.md` when present.

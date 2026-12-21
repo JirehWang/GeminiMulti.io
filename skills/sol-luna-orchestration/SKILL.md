@@ -1,6 +1,6 @@
 ---
 name: sol-luna-orchestration
-description: Optional Governed-tier overlay for multi-model dispatch control (Carbon routing, Hydrogen batch/standard execution, Neon high-complexity design and independent acceptance). Only activate for Governed tasks or when explicit role separation is requested; routine work stays on the active IDE model via antigravity-model-routing.
+description: Optional Governed-tier overlay for multi-model dispatch control (Carbon routing, Helium batch/standard execution, Neon high-complexity design and independent acceptance). Only activate for Governed tasks or when explicit role separation is requested; routine work stays on the active IDE model via antigravity-model-routing.
 ---
 
 # Optional Multi-Model Orchestration Overlay (Governed Tier)
@@ -12,7 +12,7 @@ description: Optional Governed-tier overlay for multi-model dispatch control (Ca
 1. **Carbon (Control Plane — `gemini-4-carbon-medium/high`)**:
    - Owns scope boundaries, task packets, acceptance standards, and escalation.
    - Does not self-implement delegated work or override the acceptance owner.
-2. **Hydrogen (Execution — `gemini-4-hydrogen-low/medium/high`)**:
+2. **Helium (Execution — `gemini-helium-low/medium/high`)**:
    - Handles bounded repeatable batches (e.g., RoHS PDF extraction, email parsing) and targeted retries.
    - Returns artifacts and objective evidence; never self-accepts.
 3. **Neon (Deep Design & Independent Acceptance — `gemini-4-neon-medium/high`)**:

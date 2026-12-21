@@ -18,11 +18,11 @@ model_routing_policy:
     model_slugs:
       carbon: [gemini-4-carbon-low, gemini-4-carbon-medium, gemini-4-carbon-high]
       neon: [gemini-4-neon-low, gemini-4-neon-medium, gemini-4-neon-high, gemini-4-neon-xhigh]
-      hydrogen: [gemini-4-hydrogen-low, gemini-4-hydrogen-medium, gemini-4-hydrogen-high, gemini-4-hydrogen-xhigh]
+      helium: [gemini-helium-low, gemini-helium-medium, gemini-helium-high, gemini-helium-xhigh]
   escalation_triggers:
     - governed_independent_acceptance: gemini-4-neon-high
     - high_complexity_architecture_or_security: gemini-4-neon-high
-    - repeatable_batch_extraction: gemini-4-hydrogen-medium
+    - repeatable_batch_extraction: gemini-helium-medium
     - explicit_user_model_request: respect_user_choice
   optional_orchestration_overlay: skills/sol-luna-orchestration/SKILL.md
 
@@ -72,6 +72,11 @@ supply_chain_policy:
     require_pre_install_screening: true
     owner: security-auditor
     check_items: [license, network_egress, secret_exposure, shell_hooks, os_compatibility]
+  security_release_gate:
+    script: security-gate/gate.py
+    dependency_scan_command: python -I "D:/Geminig Global/security-gate/gate.py" scan
+    release_check_command: python -I "D:/Geminig Global/security-gate/gate.py" check
+    stop_on_failure_or_missing_evidence: true
   corporate_data_boundary:
     never_send_intranet_urls_or_company_secrets_to_external_cloud_services: true
 

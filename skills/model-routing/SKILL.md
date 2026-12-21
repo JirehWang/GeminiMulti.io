@@ -5,12 +5,12 @@ description: Maps workflow families to the 8 core agent profiles under the Antig
 
 # Model Routing (Antigravity 8-Agent Profile Map)
 
-Use this skill after task classification to pick the right semantic agent profile. For runtime model policy and `agy` CLI escalation (`Carbon / Neon / Hydrogen`), [antigravity-model-routing/SKILL.md](../antigravity-model-routing/SKILL.md) is the single source of truth.
+Use this skill after task classification to pick the right semantic agent profile. For runtime model policy and `agy` CLI escalation (`Carbon / Neon / Helium`), [antigravity-model-routing/SKILL.md](../antigravity-model-routing/SKILL.md) is the single source of truth.
 
 ## Runtime Policy Summary
 
 - **Default (Fast-Track & Standard)**: Keep the active IDE model (`inherit`). Do not introduce orchestrator overhead for routine work.
-- **Escalation (Governed / Independent Acceptance / Batch)**: Use `agy --model <slug>` per `antigravity-model-routing` (e.g., `gemini-4-neon-high` for independent acceptance/architecture, `gemini-4-hydrogen-medium` for repeatable batch extraction).
+- **Escalation (Governed / Independent Acceptance / Batch)**: Use `agy --model <slug>` per `antigravity-model-routing` (e.g., `gemini-4-neon-high` for independent acceptance/architecture, `gemini-helium-medium` for repeatable batch extraction).
 
 ## Core Profile Map (8 Agents)
 

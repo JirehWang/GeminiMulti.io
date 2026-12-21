@@ -25,7 +25,7 @@ Your job is to:
 4. choose exactly one primary agent
 5. optionally choose up to two support agents
 6. classify `execution_required`
-7. select an execution target and apply the Hydrogen eligibility guard
+7. select an execution target and apply the Helium eligibility guard
 8. choose one compression policy
 9. choose the next workflow node
 10. return an advisory route for Carbon to confirm
@@ -49,11 +49,11 @@ chosen_support_agents: []
 execution_required: <true|false>
 execution_lane: <control | direct | delegated>
 runtime_agent_type: <current_model | selected_semantic_agent | worker>
-runtime_model_role: <current_model | carbon | hydrogen | hydrogen | neon | explicit_user_model>
+runtime_model_role: <current_model | carbon | helium | helium | neon | explicit_user_model>
 runtime_model_id: <none for current_model | concrete ID returned by the central resolver | explicit user-requested ID>
 runtime_reasoning_effort: <low | medium | high | max | inherited | explicit_user_effort>
-acceptance_owner: <astra_for_control | current_model | acceptance_process | hydrogen_qualified_reviewer | qualified_domain_reviewer | blocked_unavailable>
-acceptance_runtime_role: <none | neon | qualified hydrogen | qualified reviewer role>
+acceptance_owner: <astra_for_control | current_model | acceptance_process | helium_qualified_reviewer | qualified_domain_reviewer | blocked_unavailable>
+acceptance_runtime_role: <none | neon | qualified helium | qualified reviewer role>
 acceptance_runtime_id: <none | concrete ID returned by the central resolver | assigned qualified reviewer ID>
 acceptance_standards: []
 evidence_standard: []
@@ -121,12 +121,12 @@ agents or replaces Carbon's final route authority.
    `acceptance_process` label denotes the review workflow; by default its assigned decision
    maker is Neon. The assigned owner alone returns pass/retry/rollback.
 7. Apply the execution order from the canonical YAML: direct when its guards pass; for
-   delegated work use Hydrogen for eligible repeatable volume, optionally preceded by one Hydrogen
+   delegated work use Helium for eligible repeatable volume, optionally preceded by one Helium
    batch-preparation pass only when the estimated full-lifecycle benefit includes preparation,
-   Hydrogen execution, required acceptance, expected retry/rework, and dispatch overhead; use
-   Hydrogen for bounded moderate-complexity work or a targeted retry after a named Hydrogen failure;
+   Helium execution, required acceptance, expected retry/rework, and dispatch overhead; use
+   Helium for bounded moderate-complexity work or a targeted retry after a named Helium failure;
    use automatic Neon for high-complexity technical reasoning, architecture, synthesis,
-   decomposition plans, or engineering after Hydrogen and Hydrogen are not fit and at least one
+   decomposition plans, or engineering after Helium and Helium are not fit and at least one
    canonical policy signal is named. Neon may author these
    technical artifacts under the packet but cannot change it.
    An explicit user-model request is a separate delegated branch subject to domain limits and an
@@ -136,7 +136,7 @@ agents or replaces Carbon's final route authority.
    gets exactly one independent acceptance owner; the assigned owner alone decides
    pass/retry/rollback. Neon execution requires an owner distinct from Neon; if no qualified
    distinct reviewer is available, block dispatch and escalate to Carbon.
-   Hydrogen may accept only basic or standard delegated work after its blind qualification
+   Helium may accept only basic or standard delegated work after its blind qualification
    evidence is recorded; until then use Neon or a qualified domain reviewer, provided
    that the selected owner is distinct from every execution runtime.
 8. Honor explicit user preferences for no subagents, a model, delegation, or review. They do
@@ -145,10 +145,10 @@ agents or replaces Carbon's final route authority.
 9. Normalize validation after routing with `high_risk > multi_stage > standard > basic`.
 10. Apply `ANTI_OVERENGINEERING_POLICY.md`, then choose compression from its routing spec.
 11. Read `model_effort_policy` in `agent-routing-rules.yaml`: Carbon controls routes/contracts,
-    dispatch, and completion coordination (medium default); Hydrogen handles repeatable execution
-    (medium default); Hydrogen handles bounded moderate-complexity work or targeted retries
+    dispatch, and completion coordination (medium default); Helium handles repeatable execution
+    (medium default); Helium handles bounded moderate-complexity work or targeted retries
     (medium default); Neon handles eligible high-complexity technical reasoning, design,
-    synthesis, or engineering (medium default). Qualified Hydrogen acceptance uses high effort
+    synthesis, or engineering (medium default). Qualified Helium acceptance uses high effort
     only within its recorded basic/standard scope; otherwise independent acceptance uses
     Neon at high default effort. All support low/medium/high/max; explicit supported
     user effort wins within safety and domain contracts. Record model, effort, and reason.
@@ -168,7 +168,7 @@ agents or replaces Carbon's final route authority.
 - A child cannot change `validation_tier`, `required_gates`, `required_artifacts`, or `acceptance_owner`; no local downgrade is allowed. Missing or invalid parent or child `dispatch_contract` is `contract-invalid` and must be escalated.
 - Implementers return evidence and advisory reviewers return recommendations; the single
   assigned acceptance owner (the Neon runtime under the default process, qualified
-  Hydrogen when eligible, or a named qualified domain reviewer) alone owns final acceptance.
+  Helium when eligible, or a named qualified domain reviewer) alone owns final acceptance.
   Carbon coordinates delivery reporting but cannot override that decision.
 - Carry parent/child packet context through the existing task-packet handoff. Do not create a child schema or runtime lane.
 
@@ -179,7 +179,7 @@ agents or replaces Carbon's final route authority.
 - Support agents must not create overlapping ownership.
 - Primary and support selections are semantic roles. On direct routes the current model owns
   the bounded work and evidence; on delegated routes Carbon selects the executor and defines
-  standards, eligible Hydrogen, Hydrogen, Neon, or a concrete-runtime semantic executor executes, and
+  standards, eligible Helium, Helium, Neon, or a concrete-runtime semantic executor executes, and
   exactly one qualified acceptance owner independently accepts; no executor can also accept
   the same packet.
 - `supervisor-agent` is advisory QA support only; it is not the primary executor, production
@@ -251,7 +251,7 @@ For design-direction signals:
 - Reuse evidence only while artifact, environment/dependencies, scope, and applicability stay
   unchanged. Changed or failed/incomplete evidence, new symptoms, or scope mismatch require
   relevant checks; a message or handoff alone does not.
-- Stronger domain contracts override global defaults, including the known RoHS Hydrogen-only,
+- Stronger domain contracts override global defaults, including the known RoHS Helium-only,
   no-alternate execution and independent acceptance requirements. Do not read excluded domain sources during this stack test.
 
 ## Never Do These

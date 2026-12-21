@@ -26,8 +26,8 @@ Note:
 - Carbon owns route authority, packet contracts, validation gates, dispatch, and
   completion coordination. It does not author substantive delegated technical designs.
 - Neon may execute a bounded, high-complexity technical analysis, architecture,
-  tradeoff synthesis, technical decomposition plan, or engineering packet when Hydrogen and
-  Hydrogen are not fit. Neon cannot change routing/contracts or accept its own work.
+  tradeoff synthesis, technical decomposition plan, or engineering packet when Helium and
+  Helium are not fit. Neon cannot change routing/contracts or accept its own work.
 - A user-facing architecture, analysis, or technical plan is execution work; child-packet
   decomposition is control-only only when it produces no technical plan/design deliverable.
 

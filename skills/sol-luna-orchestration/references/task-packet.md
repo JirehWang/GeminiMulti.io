@@ -16,8 +16,8 @@ architecture:
   dependencies: []
 
 executor_selection:
-  selected_executor_role: <hydrogen | terra_batch_prep_plus_luna | terra_middle | terra_targeted_retry | sol_complex | selected semantic role>
-  selected_runtime_model_role: <carbon | hydrogen | hydrogen | neon | explicit_user_model>
+  selected_executor_role: <helium | terra_batch_prep_plus_luna | terra_middle | terra_targeted_retry | sol_complex | selected semantic role>
+  selected_runtime_model_role: <carbon | helium | helium | neon | explicit_user_model>
   selected_runtime_model_id: <concrete ID returned by the central resolver, or explicit user-requested ID>
   supporting_runtime_model_roles: [<role aliases for selected supporting executors>]
   supporting_runtime_model_ids: [<concrete IDs returned by the central resolver>]
@@ -26,8 +26,8 @@ executor_selection:
   model_catalog_fetched_at: <timestamp from the resolver result>
   selection_reason: <why this executor fits>
   luna_lifecycle_benefit:
-    applicable: <true when Hydrogen is selected; otherwise false>
-    alternative_baseline: <same batch handled by the best eligible non-Hydrogen route>
+    applicable: <true when Helium is selected; otherwise false>
+    alternative_baseline: <same batch handled by the best eligible non-Helium route>
     estimate_unit: <cost, latency, throughput, or an explicitly named combined basis>
     estimated_components:
       terra_preparation: <estimate>
@@ -64,7 +64,7 @@ dispatch_contract:
   execution_required: <true|false>
   exemption: <none | control-only>
   runtime_overlay:
-    mode: <hydrogen-only | hydrogen-with-hydrogen-batch-prep | hydrogen-middle | hydrogen-targeted-retry | neon-complex | selected-semantic-runtime>
+    mode: <helium-only | helium-with-helium-batch-prep | helium-middle | helium-targeted-retry | neon-complex | selected-semantic-runtime>
     controller: carbon
     executor:
       agent_type: worker
@@ -72,11 +72,11 @@ dispatch_contract:
       model: <concrete resolved ID supplied to the runtime; inherit-global is not dispatchable>
       reasoning_effort: <inherit-global | low | medium | high | max>
     supporting_executors: [{ model_role: <role alias>, model: <concrete resolved ID> }]
-    acceptance_owner: <acceptance_process | hydrogen_qualified_reviewer | qualified_domain_reviewer>
+    acceptance_owner: <acceptance_process | helium_qualified_reviewer | qualified_domain_reviewer>
     acceptance_owner_meaning: <acceptance_process resolves to the role assigned as the default acceptance runtime; the named runtime or qualified reviewer is the sole decision maker>
     acceptance_runtime:
       agent_type: worker
-      model_role: <neon when owner is acceptance_process | hydrogen when qualified and eligible | qualified reviewer role>
+      model_role: <neon when owner is acceptance_process | helium when qualified and eligible | qualified reviewer role>
       model: <concrete resolved ID supplied to the runtime>
       reasoning_effort: high
     qualified_domain_reviewer_assignment:
@@ -136,18 +136,18 @@ Dispatch rules:
 - Carbon completes global tier normalization after route selection and before delegated dispatch. The normalized `validation_tier`, `required_gates`, and `required_artifacts` are part of the dispatch contract.
 - The worker must not modify the dispatch contract, its normalized tier, required gates or artifacts, applied domain contracts, or acceptance owner.
 - Before dispatch, resolve every role alias and `inherit-global` value, including the selected semantic profile's runtime, through the central registry. Record the role, concrete ID, and catalog timestamp. If the catalog is stale or no permitted runtime passes the role capability checks, mark `contract-invalid`, block dispatch, and escalate; `inherit-global` never means Carbon and is not dispatchable.
-- `executor_selection.execution_runtime_model_ids` is the single list of every primary and supporting runtime; it must match the resolved IDs in the actual executor/supporting-executor fields. Keep the parallel role list for audit. Hydrogen acceptance eligibility and acceptance-runtime disjointness are checked against the concrete ID list.
+- `executor_selection.execution_runtime_model_ids` is the single list of every primary and supporting runtime; it must match the resolved IDs in the actual executor/supporting-executor fields. Keep the parallel role list for audit. Helium acceptance eligibility and acceptance-runtime disjointness are checked against the concrete ID list.
 - When a delegated packet has `execution_required: true`, dispatch is rejected if any required dispatch-contract field is missing, including any required nested runtime or global-contract field.
 - Every delegated packet receives exactly one independent acceptance owner. `acceptance_process` is the assignment/review workflow, not an agent identity; its default assigned decision maker uses the Neon role. The assigned runtime or named qualified domain reviewer alone returns `pass`, `retry`, or `rollback`; Carbon coordinates delivery reporting and cannot override that decision.
-- The acceptance runtime ID must differ from every ID in `executor_selection.execution_runtime_model_ids`; the top-level acceptance owner/runtime record must match the resolved dispatch overlay exactly. If the Neon role is an execution role in the packet, assign a distinct qualified reviewer, including qualified Hydrogen only if its qualification and packet eligibility both pass. If no eligible distinct reviewer is available, block dispatch and escalate to Carbon; do not substitute an unqualified reviewer or accept the packet in Carbon's control role.
-- Hydrogen batch preparation is allowed only when its normalized schema/examples are reused across material batch volume and the estimated end-to-end benefit includes preparation, Hydrogen execution, required independent acceptance, expected retries/rework, and dispatch overhead. A Hydrogen packet must populate every `luna_lifecycle_benefit` estimate field and show material gain against the alternative baseline. If the full-lifecycle benefit cannot be estimated or is not material, route to the selected semantic/direct alternative; use Hydrogen as the batch executor only after its complete estimate passes. Carbon owns acceptance standards.
-- Hydrogen may execute bounded moderate-complexity technical work beyond Hydrogen or a targeted retry after a named Hydrogen acceptance failure. Neon may produce high-complexity technical reasoning, architecture, synthesis, technical decomposition, plans, or engineering after Hydrogen and Hydrogen are not fit, provided the packet names at least one canonical high-complexity signal, its task scope and acceptance contract are resolved, and Neon is not the acceptance role assigned to accept the packet.
-- Hydrogen acceptance is disabled until qualification evidence is recorded. Qualification requires a blind representative set, a fixed rubric and false-accept threshold declared before scoring, independent outcome scoring, a recorded basic/standard scope, and reviewer-owner signoff.
-- Qualified Hydrogen may accept only basic or standard work, never a high-risk packet, stronger domain contract, or its own execution packet. Otherwise assign the Neon role when Neon is not an execution role; if Neon executed, assign a named qualified domain reviewer or block dispatch when none is available.
+- The acceptance runtime ID must differ from every ID in `executor_selection.execution_runtime_model_ids`; the top-level acceptance owner/runtime record must match the resolved dispatch overlay exactly. If the Neon role is an execution role in the packet, assign a distinct qualified reviewer, including qualified Helium only if its qualification and packet eligibility both pass. If no eligible distinct reviewer is available, block dispatch and escalate to Carbon; do not substitute an unqualified reviewer or accept the packet in Carbon's control role.
+- Helium batch preparation is allowed only when its normalized schema/examples are reused across material batch volume and the estimated end-to-end benefit includes preparation, Helium execution, required independent acceptance, expected retries/rework, and dispatch overhead. A Helium packet must populate every `luna_lifecycle_benefit` estimate field and show material gain against the alternative baseline. If the full-lifecycle benefit cannot be estimated or is not material, route to the selected semantic/direct alternative; use Helium as the batch executor only after its complete estimate passes. Carbon owns acceptance standards.
+- Helium may execute bounded moderate-complexity technical work beyond Helium or a targeted retry after a named Helium acceptance failure. Neon may produce high-complexity technical reasoning, architecture, synthesis, technical decomposition, plans, or engineering after Helium and Helium are not fit, provided the packet names at least one canonical high-complexity signal, its task scope and acceptance contract are resolved, and Neon is not the acceptance role assigned to accept the packet.
+- Helium acceptance is disabled until qualification evidence is recorded. Qualification requires a blind representative set, a fixed rubric and false-accept threshold declared before scoring, independent outcome scoring, a recorded basic/standard scope, and reviewer-owner signoff.
+- Qualified Helium may accept only basic or standard work, never a high-risk packet, stronger domain contract, or its own execution packet. Otherwise assign the Neon role when Neon is not an execution role; if Neon executed, assign a named qualified domain reviewer or block dispatch when none is available.
 - No executor may accept its own packet. If Neon executes, assign an acceptance owner distinct from Neon. Carbon may dispatch a retry only from the assigned owner's findings; implementers never self-accept.
 - Record every applicable stronger domain contract in `global_contract.applied_domain_contracts`, including runtime restrictions and acceptance requirements. A control-only request may explicitly declare `execution_required: false` with `exemption: control-only`; that exemption does not authorize production execution and must be recorded in the packet.
 
-Hydrogen, Hydrogen, and Neon implementers may report facts and gaps, never acceptance on
+Helium, Helium, and Neon implementers may report facts and gaps, never acceptance on
 their own work. The single assigned independent acceptance owner applies each standard and owns the decision. Direct work must still record source or input inspection,
 relevant behavior/output verification, current artifact or answer identity, environment
 and dependency fingerprint, and verification scope.
@@ -166,5 +166,5 @@ dependency.
   artifacts, or `acceptance_owner`.
 - A missing or invalid parent or child contract is `contract-invalid`; escalate and do
   not apply defaults.
-- Implementer returns execution evidence only. The assigned acceptance owner (Neon under the default acceptance process, qualified Hydrogen when eligible, or a named qualified domain reviewer) returns the `pass`/`retry`/`rollback` decision. The manager owns recomposition and delivery integration, but cannot replace or override that acceptance decision.
+- Implementer returns execution evidence only. The assigned acceptance owner (Neon under the default acceptance process, qualified Helium when eligible, or a named qualified domain reviewer) returns the `pass`/`retry`/`rollback` decision. The manager owns recomposition and delivery integration, but cannot replace or override that acceptance decision.
 - Keep child decomposition bounded. Dispatch children serially when they share a file.
