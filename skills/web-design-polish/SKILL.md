@@ -35,7 +35,7 @@ Instead of loading multiple overlapping frontend design skills into every turn, 
 - **Industrial / Brutalist**: [references/styles/industrial-brutalist-ui.md](references/styles/industrial-brutalist-ui.md)
 - **High-End Agency Visual Polish**: [references/styles/high-end-visual-design.md](references/styles/high-end-visual-design.md)
 - **Google Stitch `DESIGN.md` System**: [references/styles/stitch-design-taste.md](references/styles/stitch-design-taste.md)
-- **Impeccable UI Critique / Hardening**: [references/styles/impeccable.md](references/styles/impeccable.md)
+- **Impeccable UI Critique / Audit / Polish / Hardening (Slim v4.13.20 Overlay)**: [references/styles/impeccable.md](references/styles/impeccable.md)
 - **Hallmark Anti-Slop (Opt-In Only)**: [references/styles/hallmark.md](references/styles/hallmark.md)
 
 ## Optional Hallmark Stage
